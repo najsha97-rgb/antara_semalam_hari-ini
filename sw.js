@@ -1,4 +1,4 @@
-const CACHE_NAME = 'antara-semalam-v50-tasykil-tajuk-bab1-12-20261104';
+const CACHE_NAME = 'antara-semalam-v51-edisi-sempurna-20261112';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,7 +6,10 @@ const ASSETS_TO_CACHE = [
   './js/app.js',
   './data/antara_semalam_data.js',
   './data/antara_semalam_data.json',
-  './manifest.json'
+  './manifest.json',
+  './favicon.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
