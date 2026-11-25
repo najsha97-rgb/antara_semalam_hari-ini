@@ -1773,3 +1773,236 @@ mark.search-match {
   background: #f8fafc !important;
   border-top-color: rgba(2, 132, 199, 0.2) !important;
 }
+
+
+/* ==========================================================================
+   PEMURNIAN PRA-CLOUDFLARE: INFOGRAFIK 12 BAB, MASA BACAAN & PRINT POLISH
+   ========================================================================== */
+.hero-badge-group,
+.hero-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.hero-reading-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.btn-print-hero {
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.38) !important;
+}
+
+.btn-print-hero:hover {
+  background: rgba(56, 189, 248, 0.28) !important;
+  border-color: #38bdf8 !important;
+}
+
+.stat-resume-pill {
+  cursor: pointer;
+  background: rgba(245, 158, 11, 0.14) !important;
+  border: 1px solid rgba(245, 158, 11, 0.45) !important;
+  color: #fde047 !important;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.stat-resume-pill:hover {
+  background: rgba(245, 158, 11, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .stat-resume-pill {
+  color: #92400e !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+}
+
+.btn-wa-pill {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  color: #34d399 !important;
+}
+
+/* Kad Infografik Pedagogi 12 Bab */
+.ashi-infographic-wrap {
+  margin: 2.2rem 0 1.2rem 0;
+}
+
+.pedagogical-infographic-card {
+  background: linear-gradient(145deg, rgba(11, 30, 24, 0.96) 0%, rgba(7, 20, 16, 0.98) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-left: 4px solid #10b981;
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+.pedagogical-infographic-card.theme-amber {
+  border-left-color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.pedagogical-infographic-card.theme-cyan {
+  border-left-color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.pedagogical-infographic-card.theme-rose {
+  border-left-color: #f43f5e;
+  border-color: rgba(244, 63, 94, 0.32);
+}
+
+.ashi-inf-header {
+  margin-bottom: 1.1rem;
+}
+
+.ashi-inf-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #fde047;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 3px 11px;
+  border-radius: 9999px;
+  margin-bottom: 0.55rem;
+}
+
+.ashi-inf-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ashi-inf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 0.85rem;
+}
+
+.ashi-node {
+  background: rgba(15, 36, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #10b981;
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ashi-node:hover {
+  transform: translateY(-2px);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.ashi-node.tone-amber { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.07); }
+.ashi-node.tone-cyan { border-left-color: #38bdf8; background: rgba(56, 189, 248, 0.07); }
+.ashi-node.tone-rose { border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.08); }
+.ashi-node.tone-emerald { border-left-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+
+.ashi-node-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fde047;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.ashi-node-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.ashi-node-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.ashi-inf-footer {
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+[data-theme="light"] .pedagogical-infographic-card {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .ashi-inf-title,
+[data-theme="light"] .ashi-node-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .ashi-node {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .ashi-node-badge {
+  color: #b45309;
+}
+
+[data-theme="light"] .ashi-node-desc,
+[data-theme="light"] .ashi-inf-footer {
+  color: #334155;
+}
+
+[data-theme="light"] .ashi-inf-footer {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+@media print {
+  .hero-action-group,
+  .hero-reading-time,
+  .stat-resume-pill,
+  .btn-copy-section {
+    display: none !important;
+  }
+
+  .pedagogical-infographic-card {
+    background: #ffffff !important;
+    border: 1px solid #94a3b8 !important;
+    color: #0f172a !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .pedagogical-infographic-card * {
+    color: #1e293b !important;
+    text-shadow: none !important;
+  }
+
+  .ashi-node {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+}

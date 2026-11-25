@@ -45,7 +45,8 @@
     mode: 'layer1', // 'layer1' (Penuh), 'layer2' (Ringkasan), 'layer3' (Mutiara)
     fontScale: 1.0,
     theme: localStorage.getItem('antara_semalam_theme') || 'dark',
-    searchQuery: ''
+    searchQuery: '',
+    lastRead: (() => { try { return JSON.parse(localStorage.getItem('antara_semalam_last_read') || 'null'); } catch (e) { return null; } })()
   };
 
   // DOM Elements
@@ -77,6 +78,11 @@
   const btnNextSub = document.getElementById('btnNextSub');
   const bottomNav = document.getElementById('bottomNav');
   const btnCopyChapter = document.getElementById('btnCopyChapter');
+  const btnPrintSection = document.getElementById('btnPrintSection');
+  const heroReadingTime = document.getElementById('heroReadingTime');
+  const resumeReadingPill = document.getElementById('resumeReadingPill');
+  const resumeReadingText = document.getElementById('resumeReadingText');
+  const statMutiaraCount = document.getElementById('statMutiaraCount');
 
   // Clipboard & Toast Utilities
   function showToast(message) {
@@ -144,7 +150,7 @@
 
     const cleanParagraphs = sub.paragraphs.filter(p => !p.trim().startsWith('<!-- PAGE'));
     textToCopy += cleanParagraphs.join('\n\n');
-    textToCopy += `\n\n🔗 Sumber: https://najsha97-rgb.github.io/antara_semalam_hari-ini/`;
+    textToCopy += `\n\n🔗 Sumber: ${getShareOriginUrl()}`;
 
     copyToClipboard(textToCopy, `Teks ${sub.menu_title || 'bab'} berjaya disalin!`);
   }
@@ -170,7 +176,7 @@
 
     content += `========================================================================\n`;
     content += `Diterbitkan melalui Aplikasi Rasmi PWA:                                \n`;
-    content += `https://najsha97-rgb.github.io/antara_semalam_hari-ini/                 \n`;
+    content += `${getShareOriginUrl()}                 \n`;
     content += `Tarikh Muat Turun: ${new Date().toLocaleDateString('ms-MY')}           \n`;
     content += `========================================================================\n`;
 
@@ -213,7 +219,45 @@
     initApp();
   }
 
+  function getShareOriginUrl() {
+    try { return window.location.origin + window.location.pathname; } catch (e) { return ''; }
+  }
+
+  function computeReadingMinutes(sub) {
+    if (!sub || !sub.paragraphs) return 1;
+    const plain = sub.paragraphs.join(' ').replace(/<[^>]+>|<!--.*?-->/g, ' ').replace(/\s+/g, ' ').trim();
+    const words = plain ? plain.split(' ').length : 0;
+    return Math.max(1, Math.round(words / 180));
+  }
+
+  function updateResumePill() {
+    if (!resumeReadingPill || !resumeReadingText || !appData) return;
+    const lr = state.lastRead;
+    if (!lr || lr.ch === undefined) { resumeReadingPill.style.display = 'none'; return; }
+    const ch = appData.chapters[lr.ch];
+    if (!ch) return;
+    const isSame = (lr.ch === state.currentChapter && lr.sub === state.currentSubtopic && state.mode === 'layer1');
+    resumeReadingText.textContent = isSame
+      ? `Sedang Dibaca: ${ch.number}`
+      : `Sambung Terakhir: ${ch.number}`;
+    resumeReadingPill.style.display = 'inline-flex';
+  }
+
+  function saveLastRead(chIdx, subIdx) {
+    state.lastRead = { ch: chIdx, sub: subIdx, updatedAt: Date.now() };
+    try { localStorage.setItem('antara_semalam_last_read', JSON.stringify(state.lastRead)); } catch (e) { }
+    updateResumePill();
+  }
+
   function initApp() {
+    if (state.lastRead && appData && appData.chapters[state.lastRead.ch]) {
+      state.currentChapter = state.lastRead.ch;
+      const maxSub = (appData.chapters[state.currentChapter].subtopics || []).length - 1;
+      state.currentSubtopic = Math.min(Math.max(0, state.lastRead.sub || 0), Math.max(0, maxSub));
+    }
+    if (statMutiaraCount && appData && appData.quotes) {
+      statMutiaraCount.textContent = `${appData.quotes.length} Mutiara Kata`;
+    }
     renderSidebar();
     renderContent();
     setupEventListeners();
@@ -331,6 +375,17 @@
     // Copy Section Button
     if (btnCopyChapter) {
       btnCopyChapter.addEventListener('click', copyCurrentSubtopicText);
+    }
+    if (btnPrintSection) {
+      btnPrintSection.addEventListener('click', () => window.print());
+    }
+    if (resumeReadingPill) {
+      resumeReadingPill.addEventListener('click', () => {
+        if (!state.lastRead) return;
+        state.currentChapter = state.lastRead.ch || 0;
+        state.currentSubtopic = state.lastRead.sub || 0;
+        switchMode('layer1');
+      });
     }
   }
 
@@ -736,7 +791,8 @@
         
         // Paparan ringkas dan kemas di menu skrol
         const displayMenuTitle = sub.menu_title || sub.title;
-        subBtn.innerHTML = `<span>•</span> <span>${displayMenuTitle}</span>`;
+        const isMarked = state.lastRead && state.lastRead.ch === chIdx && state.lastRead.sub === sIdx;
+        subBtn.innerHTML = `<span>•</span> <span style="flex:1">${displayMenuTitle}</span>${isMarked ? '<span title="Terakhir Dibaca" style="font-size:0.75rem;">🔖</span>' : ''}`;
         subBtn.title = sub.title;
 
         subBtn.addEventListener('click', (e) => {
@@ -790,6 +846,10 @@
     if (!sub) return;
 
     heroChBadge.textContent = `${ch.number} • SUBTOPIK ${state.currentSubtopic + 1}`;
+    if (heroReadingTime) {
+      heroReadingTime.textContent = `⏱️ ~${computeReadingMinutes(sub)} minit bacaan`;
+    }
+    saveLastRead(state.currentChapter, state.currentSubtopic);
     heroMainTitle.textContent = sub.title;
     heroArabicTitle.className = 'hero-arabic-title';
     heroArabicTitle.textContent = ch.title_ar || '';
@@ -908,6 +968,13 @@
       }
     });
 
+    if (sub.infographic) {
+      const infContainer = document.createElement('div');
+      infContainer.className = 'ashi-infographic-wrap';
+      infContainer.innerHTML = sub.infographic;
+      articleContent.appendChild(infContainer);
+    }
+
     updateBottomNav();
   }
 
@@ -941,7 +1008,7 @@
     const actionBar = document.createElement('div');
     actionBar.className = 'ringkasan-action-bar';
     actionBar.innerHTML = `
-      <button class="btn-action-pill" id="btnCopyAllRingkasan" title="Salin semua 27 prinsip ke papan keratan">
+      <button class="btn-action-pill btn-wa-pill" id="btnCopyAllRingkasan" title="Salin semua 27 prinsip format mesra WhatsApp / Telegram">
         <span>📋</span> Salin Semua
       </button>
       <button class="btn-action-pill btn-primary-pill" id="btnDownloadRingkasan" title="Muat turun ringkasan dalam format fail teks">
@@ -964,7 +1031,7 @@
       items.forEach(it => {
         allText += `${it.num}. ${it.text}\n\n`;
       });
-      allText += `🔗 https://najsha97-rgb.github.io/antara_semalam_hari-ini/`;
+      allText += `━━━━━━━━━━━━━━━━━━\n_Sumber: Risalah Antara Semalam & Hari Ini — Al-Imam Hasan al-Banna_\n🔗 ${getShareOriginUrl()}`;
       copyToClipboard(allText, 'Semua 27 Prinsip berjaya disalin!');
     });
 
@@ -1066,15 +1133,15 @@
 
         const copyHikmahBtn = document.createElement('button');
         copyHikmahBtn.className = 'btn-quote-copy-bottom';
-        copyHikmahBtn.innerHTML = '<span>📋 Salin Mutiara</span>';
+        copyHikmahBtn.innerHTML = '<span>📱 Salin Teks Usrah</span>';
         copyHikmahBtn.addEventListener('click', () => {
-          const qText = `✨ MUTIARA HIKMAH PERJUANGAN #${q.id}\n👤 ${q.author}\n📌 Topik: ${q.topic}\n` +
+          const qText = `✨ *MUTIARA HIKMAH PERJUANGAN #${q.id}*\n👤 _${q.author}_ | 📌 *${q.topic}*\n` +
             `────────────────────\n\n` +
             (q.arabic ? `« ${q.arabic} »\n\n` : '') +
             `"${q.text}"\n\n` +
             `⚔️ Fiqh Haraki: ${q.lesson}\n\n` +
             `📖 Risalah Antara Semalam dan Hari Ini\n` +
-            `🌐 https://najsha97-rgb.github.io/antara_semalam_hari-ini/`;
+            `🌐 ${getShareOriginUrl()}`;
           copyToClipboard(qText, 'Mutiara kata berjaya disalin!');
         });
         card.appendChild(copyHikmahBtn);

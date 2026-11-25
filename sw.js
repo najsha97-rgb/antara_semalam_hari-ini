@@ -1,7 +1,11 @@
-const CACHE_NAME = 'antara-semalam-v51-edisi-sempurna-20261112';
+/**
+ * Service Worker: Antara Semalam dan Hari Ini PWA
+ * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
+ */
+
+const CACHE_NAME = 'antara-semalam-v52-murni';
 const ASSETS_TO_CACHE = [
   './',
-  './index.html',
   './css/style.css',
   './js/app.js',
   './data/antara_semalam_data.js',
@@ -12,11 +16,36 @@ const ASSETS_TO_CACHE = [
   './icon-512.png'
 ];
 
+async function toCleanResponse(response) {
+  if (!response || !response.redirected) return response;
+  if (response.status < 200 || response.status > 599) return response;
+  const buffer = await response.clone().arrayBuffer();
+  const headers = new Headers(response.headers);
+  return new Response(buffer, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[ServiceWorker] Caching app shell');
-      return cache.addAll(ASSETS_TO_CACHE);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      console.log('[ServiceWorker] Caching app shell (v52)');
+      await Promise.allSettled(
+        ASSETS_TO_CACHE.map(async (url) => {
+          try {
+            const req = new Request(url, { cache: 'reload', redirect: 'follow' });
+            const res = await fetch(req);
+            if (res && res.ok) {
+              const clean = await toCleanResponse(res);
+              await cache.put(url, clean);
+            }
+          } catch (err) {
+            console.warn('[ServiceWorker] Gagal cache aset:', url, err);
+          }
+        })
+      );
     }).then(() => self.skipWaiting())
   );
 });
@@ -35,27 +64,51 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  const isDataOrHtml = url.pathname.endsWith('index.html') || url.pathname.endsWith('.json') || url.pathname.endsWith('.js') || url.pathname === '/';
+  if (e.request.method !== 'GET') return;
 
-  if (isDataOrHtml) {
+  // 1. Permintaan navigasi halaman: sentiasa muat laluan kanonik './' elak 308 redirect Cloudflare
+  if (e.request.mode === 'navigate') {
     e.respondWith(
-      fetch(e.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, responseClone));
-        }
-        return networkResponse;
-      }).catch(() => {
-        return caches.match(e.request);
-      })
+      fetch('./', { cache: 'no-cache' })
+        .then(async (networkResponse) => {
+          const clean = await toCleanResponse(networkResponse);
+          if (clean && clean.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            cache.put('./', clean.clone());
+          }
+          return clean;
+        })
+        .catch(async () => {
+          const cached = await caches.match('./');
+          if (cached) return toCleanResponse(cached);
+          return Response.error();
+        })
     );
-  } else {
-    e.respondWith(
-      caches.match(e.request).then((response) => {
-        return response || fetch(e.request);
-      })
-    );
+    return;
   }
-});
 
+  // 2. Aset statik & data: Cache-first dengan ignoreSearch (?v=52)
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then((cachedResponse) => {
+      if (cachedResponse) {
+        return toCleanResponse(cachedResponse);
+      }
+      return fetch(e.request).then(async (networkResponse) => {
+        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+          return networkResponse;
+        }
+        const clean = await toCleanResponse(networkResponse);
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(e.request, clean.clone());
+        return clean;
+      }).catch(async () => {
+        const acceptHeader = e.request.headers.get('accept') || '';
+        if (acceptHeader.includes('text/html')) {
+          const cached = await caches.match('./');
+          if (cached) return toCleanResponse(cached);
+        }
+        return Response.error();
+      });
+    })
+  );
+});

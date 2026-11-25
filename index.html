@@ -11,10 +11,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Antara Semalam dan Hari Ini | Imam Hasan al-Banna</title>
 
-  <link rel="icon" type="image/png" href="./favicon.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" href="./favicon.png?v=52">
+  <link rel="apple-touch-icon" href="./icon-192.png?v=52">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=20261112_v51_edisi_sempurna">
+  <link rel="stylesheet" href="./css/style.css?v=52_murni">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,11 +94,20 @@
       <!-- Hero Banner -->
       <section class="chapter-hero-banner" id="readerHero">
         <div class="hero-header-bar">
-          <span class="hero-ch-badge" id="heroChBadge">BAB 1</span>
-          <button class="btn-copy-section" id="btnCopyChapter" title="Salin keseluruhan teks bahagian ini">
-            <span class="copy-icon">📋</span>
-            <span class="copy-text">Salin Teks</span>
-          </button>
+          <div class="hero-badge-group">
+            <span class="hero-ch-badge" id="heroChBadge">BAB 1</span>
+            <span class="hero-reading-time" id="heroReadingTime">⏱️ ~2 minit bacaan</span>
+          </div>
+          <div class="hero-action-group">
+            <button class="btn-copy-section btn-print-hero" id="btnPrintSection" title="Cetak bahagian ini atau simpan sebagai PDF">
+              <span>🖨️</span>
+              <span>Cetak / PDF</span>
+            </button>
+            <button class="btn-copy-section" id="btnCopyChapter" title="Salin keseluruhan teks bahagian ini">
+              <span class="copy-icon">📋</span>
+              <span class="copy-text">Salin Teks</span>
+            </button>
+          </div>
         </div>
         <h1 class="hero-main-title" id="heroMainTitle">Risalah Nabi yang Amanah</h1>
         <div class="hero-arabic-title" id="heroArabicTitle">رِسَالَةُ النَّبِيِّ الْأَمِينِ</div>
@@ -110,11 +119,14 @@
             <span>📑 Sub-Tajuk:</span> <strong>27 Topik (Termasuk 27 Prinsip)</strong>
           </div>
           <div class="stat-item">
-            <span>💎 Mutiara:</span> <strong>15 Mutiara Kata</strong>
+            <span>💎 Mutiara:</span> <strong id="statMutiaraCount">32 Mutiara Kata</strong>
           </div>
           <div class="stat-item">
             <span>🌐 Status:</span> <strong style="color: var(--emerald-light, #34d399);">Luar Talian (Offline-First)</strong>
           </div>
+          <button type="button" class="stat-item stat-resume-pill" id="resumeReadingPill" style="display:none;" title="Klik untuk terus ke bahagian terakhir dibaca">
+            <span>🔖</span> <strong id="resumeReadingText">Terakhir Dibaca</strong>
+          </button>
         </div>
       </section>
 
@@ -324,9 +336,9 @@
   </div>
 
   <!-- PWA Data Script -->
-  <script src="./data/antara_semalam_data.js?v=20261112_v51_edisi_sempurna"></script>
+  <script src="./data/antara_semalam_data.js?v=52_murni"></script>
   <!-- Main Application Script -->
-  <script src="./js/app.js?v=20261112_v51_edisi_sempurna"></script>
+  <script src="./js/app.js?v=52_murni"></script>
 
   <!-- Service Worker Registration -->
   <script>
