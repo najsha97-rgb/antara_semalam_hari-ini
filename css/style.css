@@ -31,7 +31,7 @@
   
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Outfit', sans-serif;
-  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   
   --sidebar-width: 340px;
   --header-height: 70px;
@@ -482,7 +482,7 @@ body {
 }
 
 .hero-arabic-title {
-  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--gold-primary);
@@ -628,7 +628,7 @@ body {
 .hikmah-card-body .ar-quote,
 .ar-quote {
   display: block !important;
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
   font-size: 1.35rem !important;
@@ -957,7 +957,7 @@ body {
 }
 
 .ar-basmallah {
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 2.35rem !important;
   font-weight: 700 !important;
   color: var(--gold-primary, #d4af37) !important;
@@ -969,7 +969,7 @@ body {
 }
 
 .ar-tahmid {
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.25rem !important;
   font-weight: 400 !important;
   color: var(--gold-light, #fde047) !important;
@@ -2004,5 +2004,145 @@ mark.search-match {
   .ashi-node {
     background: #f8fafc !important;
     border-color: #cbd5e1 !important;
+  }
+}
+
+/* === ARABIC TTS & 32 MUTIARA PLAYLIST CONTROLS + MOBILE 0px OVERFLOW === */
+.hikmah-card.is-speaking {
+  border-color: var(--gold-primary, #d4af37) !important;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+}
+.btn-quote-copy-bottom.speaking,
+.hikmah-card-btn.speaking {
+  background: rgba(212, 175, 55, 0.25) !important;
+  border-color: var(--gold-primary, #d4af37) !important;
+  color: var(--gold-light, #fde047) !important;
+}
+.hikmah-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.8rem;
+}
+.hikmah-card-actions .btn-quote-copy-bottom {
+  margin-top: 0;
+}
+.hikmah-voice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.15rem;
+  background: rgba(15, 35, 30, 0.75);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted, #94a3b8);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.hikmah-voice-bar select {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(6, 20, 17, 0.95);
+  color: var(--text-primary, #f8fafc);
+  font-family: inherit;
+  font-size: 0.8rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.hikmah-voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.hikmah-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--gold-light, #fde047);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hikmah-voice-btn:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.28);
+}
+.hikmah-voice-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.hikmah-voice-btn.speaking {
+  background: rgba(212, 175, 55, 0.35);
+  border-color: var(--gold-primary, #d4af37);
+}
+.hikmah-audio-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold-light, #fde047);
+}
+[data-theme="light"] .hikmah-voice-bar {
+  background: #f8fafc;
+  border-color: rgba(180, 83, 9, 0.28);
+  color: #475569;
+}
+[data-theme="light"] .hikmah-voice-bar select {
+  background: #ffffff;
+  color: #0f172a;
+}
+[data-theme="light"] .hikmah-voice-btn {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.12);
+}
+[data-theme="light"] .hikmah-audio-status {
+  color: #b45309;
+}
+[data-theme="light"] .btn-quote-copy-bottom.speaking {
+  color: #78350f !important;
+}
+
+.reader-main,
+.hikmah-section,
+.hikmah-grid,
+.hikmah-card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  .top-header {
+    height: auto !important;
+    min-height: 58px;
+    padding: 8px 10px !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand-wrapper,
+  .brand-title {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .header-controls {
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 4px;
+  }
+  .hikmah-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+  .hikmah-card {
+    padding: 1rem !important;
   }
 }
