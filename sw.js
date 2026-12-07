@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v54-anticopy-lock';
+const CACHE_NAME = 'antara-semalam-v55-backdrop-light-dark';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css',
@@ -11,6 +11,8 @@ const ASSETS_TO_CACHE = [
   './data/antara_semalam_data.js',
   './data/antara_semalam_data.json',
   './manifest.json',
+  './images/hero-bg.jpg',
+  './images/hero-bg-dark.jpg',
   './favicon.png',
   './icon-192.png',
   './icon-512.png'
