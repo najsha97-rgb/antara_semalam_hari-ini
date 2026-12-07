@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v57-credit-persistent';
+const CACHE_NAME = 'antara-semalam-v58-og-preview';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css',
