@@ -90,8 +90,10 @@
   const resumeReadingText = document.getElementById('resumeReadingText');
   const statMutiaraCount = document.getElementById('statMutiaraCount');
 
+  let allowProgrammaticCopy = false;
+
   // Clipboard & Toast Utilities
-  function showToast(message) {
+  function showToast(message, isNotice = false) {
     let toast = document.getElementById('copyToast');
     if (!toast) {
       toast = document.createElement('div');
@@ -99,12 +101,16 @@
       toast.className = 'app-toast';
       document.body.appendChild(toast);
     }
-    toast.innerHTML = `<span style="color: var(--emerald-light); margin-right: 8px; font-size: 1.1rem;">✓</span> ${message}`;
+    if (isNotice || String(message).startsWith('ℹ️')) {
+      toast.textContent = message;
+    } else {
+      toast.innerHTML = `<span style="color: var(--emerald-light); margin-right: 8px; font-size: 1.1rem;">✓</span> ${message}`;
+    }
     toast.classList.add('show');
     clearTimeout(toast._timeout);
     toast._timeout = setTimeout(() => {
       toast.classList.remove('show');
-    }, 2600);
+    }, 2800);
   }
 
   function copyToClipboard(text, successMsg = 'Teks berjaya disalin!') {
@@ -128,12 +134,15 @@
     document.body.appendChild(textArea);
     textArea.focus();
     textArea.select();
+    allowProgrammaticCopy = true;
     try {
       document.execCommand('copy');
       showToast(successMsg);
     } catch (err) {
       console.error('Copy failed:', err);
       showToast('Sila salin teks secara manual.');
+    } finally {
+      allowProgrammaticCopy = false;
     }
     document.body.removeChild(textArea);
   }
@@ -1592,5 +1601,41 @@
     });
   }
 
+  function enableCopyProtection() {
+    const isEditableTarget = (target) =>
+      target instanceof Element &&
+      Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+
+    const protectedMsg = 'ℹ️ Kandungan dilindungi. Sila baca secara terus dalam aplikasi 📖';
+
+    ['copy', 'cut', 'contextmenu', 'dragstart'].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (allowProgrammaticCopy || isEditableTarget(e.target)) return;
+        e.preventDefault();
+        if (evt === 'copy' || evt === 'cut' || evt === 'contextmenu') {
+          showToast(protectedMsg, true);
+        }
+      });
+    });
+
+    document.addEventListener('selectstart', (e) => {
+      if (allowProgrammaticCopy || isEditableTarget(e.target)) return;
+      e.preventDefault();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const key = String(e.key || '').toLowerCase();
+      if (['c', 'x', 'a', 's', 'u'].includes(key)) {
+        if ((key === 'c' || key === 'x' || key === 'a') && isEditableTarget(e.target)) {
+          return;
+        }
+        e.preventDefault();
+        showToast(protectedMsg, true);
+      }
+    });
+  }
+
+  enableCopyProtection();
 })();
 

@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v53-tts-mutiara-32';
+const CACHE_NAME = 'antara-semalam-v54-anticopy-lock';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css',

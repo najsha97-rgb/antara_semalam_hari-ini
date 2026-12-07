@@ -1108,29 +1108,45 @@ body {
 /* Toast Notification Floating */
 .app-toast {
   position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background: rgba(12, 35, 31, 0.95);
-  border: 1px solid var(--gold-primary);
-  color: var(--text-primary);
-  padding: 10px 22px;
-  border-radius: var(--radius-pill);
-  font-size: 0.92rem;
-  font-weight: 600;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(245, 197, 66, 0.2);
+  bottom: 24px;
+  right: 24px;
+  transform: translateY(100px);
+  max-width: min(92vw, 560px);
+  background: #111827;
+  border: 1.5px solid #e5a93c;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   z-index: 99999;
   pointer-events: none;
   opacity: 0;
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
-  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
 }
 
 .app-toast.show {
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
   opacity: 1;
+}
+
+@media (max-width: 620px) {
+  .app-toast { white-space: normal; }
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
 }
 
 /* ==========================================================================
