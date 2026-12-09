@@ -3,12 +3,13 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v74-richcontrast';
+const CACHE_NAME = 'antara-semalam-v75-quiz5jenis';
 const ASSETS_TO_CACHE = [
   './',
-  './css/style.css',
-  './js/app.js',
-  './data/antara_semalam_data.js',
+  './css/style.css?v=75_quiz5jenis',
+  './js/app.js?v=75_quiz5jenis',
+  './data/antara_semalam_data.js?v=75_quiz5jenis',
+  './data/ashi_quiz.js?v=75_quiz5jenis',
   './data/antara_semalam_data.json',
   './manifest.json',
   './images/hero-bg.jpg',

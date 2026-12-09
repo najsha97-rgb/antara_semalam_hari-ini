@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" href="./favicon.png?v=52">
   <link rel="apple-touch-icon" href="./icon-192.png?v=52">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=74_richcontrast">
+  <link rel="stylesheet" href="./css/style.css?v=75_quiz5jenis">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,6 +81,7 @@
         <button class="mode-pill-btn active" id="btnModePenuh">📖 Versi Penuh</button>
         <button class="mode-pill-btn" id="btnModeRingkasan">⚡ Ringkasan</button>
         <button class="mode-pill-btn" id="btnModeHikmah">💎 Mutiara</button>
+        <button class="mode-pill-btn" id="btnModeKuiz">📝 Kuiz (72)</button>
       </div>
 
       <!-- Quick Access: Wawasan Ummah Fadhilah & PBI (Dokumen Am & Khas) -->
@@ -173,6 +174,14 @@
       <section id="hikmahSection" style="display: none;">
         <!-- Rendered by app.js -->
       </section>
+
+      <!-- Kuiz Interaktif Section -->
+      <section id="quizSection" style="display: none;">
+        <!-- Rendered by app.js -->
+      </section>
+
+      <!-- Chapter-End Interactive Quiz Hook -->
+      <div id="readerEndQuiz"></div>
 
       <!-- Bottom Nav Buttons -->
       <div class="bottom-nav-bar" id="bottomNav">
@@ -369,10 +378,22 @@
     </div>
   </div>
 
+  <!-- Modal Skema Jawapan Terkunci -->
+  <div class="quiz-lock-backdrop" id="quizLockModal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="quizLockTitle">
+    <div class="quiz-lock-card">
+      <div class="quiz-lock-icon">🔒</div>
+      <h3 class="quiz-lock-title" id="quizLockTitle">Skema Jawapan Dikunci</h3>
+      <div class="quiz-lock-msg" id="quizLockMsg">Sila lengkapkan semua soalan dalam bahagian ini terlebih dahulu untuk membuka skema jawapan rasmi.</div>
+      <div class="quiz-lock-progress" id="quizLockProgress">0 / 0 dijawab</div>
+      <button type="button" class="fq-btn primary" id="quizLockCloseBtn">Faham &amp; Teruskan Kuiz</button>
+    </div>
+  </div>
+
   <!-- PWA Data Script -->
-  <script src="./data/antara_semalam_data.js?v=72_c6s5_full"></script>
+  <script src="./data/antara_semalam_data.js?v=75_quiz5jenis"></script>
+  <script src="./data/ashi_quiz.js?v=75_quiz5jenis"></script>
   <!-- Main Application Script -->
-  <script src="./js/app.js?v=72_c6s5_full"></script>
+  <script src="./js/app.js?v=75_quiz5jenis"></script>
 
   <!-- Service Worker Registration -->
   <script>
