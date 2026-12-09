@@ -2377,3 +2377,72 @@ body::before {
   border-radius: 10px;
   border: 1px dashed var(--border-color);
 }
+
+
+/* ===== LIGHT MODE WCAG AA CONTRAST POLISH ===== */
+[data-theme="light"] {
+  --text-muted: #831843;
+  --gold-light: #6b2f05;
+  --gold-primary: #78350f;
+  --gold-dark: #5c2804;
+  --emerald-light: #065f46;
+}
+[data-theme="light"] .stat-item span {
+  color: #5b2140;
+}
+[data-theme="light"] .stat-item strong {
+  color: #065f46 !important;
+}
+[data-theme="light"] #statMutiaraCount,
+[data-theme="light"] #resumeReadingText,
+[data-theme="light"] #heroChBadge {
+  color: #78350f !important;
+}
+[data-theme="light"] .btn-copy-section,
+[data-theme="light"] .btn-action-pill,
+[data-theme="light"] .btn-quote-copy-bottom,
+[data-theme="light"] .btn-item-copy,
+[data-theme="light"] .hikmah-fiqh-badge {
+  background: rgba(5, 150, 105, 0.12);
+  border-color: rgba(4, 120, 87, 0.38);
+  color: #065f46 !important;
+}
+[data-theme="light"] .btn-copy-section.btn-print-hero,
+[data-theme="light"] .hero-reading-time,
+[data-theme="light"] .layer-btn-peradaban {
+  background: rgba(2, 132, 199, 0.12) !important;
+  border-color: rgba(3, 105, 161, 0.38) !important;
+  color: #075985 !important;
+}
+[data-theme="light"] .sidebar-peradaban-promo {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.9) 0%, rgba(254, 243, 199, 0.85) 100%) !important;
+  border-color: rgba(3, 105, 161, 0.38) !important;
+}
+[data-theme="light"] .peradaban-promo-title {
+  color: #0c4a6e !important;
+}
+[data-theme="light"] .peradaban-promo-sub {
+  color: #78350f !important;
+}
+[data-theme="light"] .peradaban-promo-badge {
+  background: #0c4a6e !important;
+  color: #f0f9ff !important;
+}
+[data-theme="light"] .btn-quote-copy {
+  background: #fef3c7;
+  border-color: rgba(180, 83, 9, 0.42);
+  color: #78350f !important;
+}
+[data-theme="light"] .ashi-inf-badge {
+  background: rgba(180, 83, 9, 0.14);
+  border-color: rgba(146, 64, 14, 0.42);
+  color: #78350f !important;
+}
+[data-theme="light"] .ringkasan-num-badge {
+  color: #ffffff;
+}
+[data-theme="light"] .ar-quote,
+[data-theme="light"] .hikmah-card-body .ar-quote,
+[data-theme="light"] .ashi-ar-para {
+  color: #451a03 !important;
+}
