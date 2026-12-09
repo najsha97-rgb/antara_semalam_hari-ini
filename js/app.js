@@ -1003,7 +1003,7 @@
     saveLastRead(state.currentChapter, state.currentSubtopic);
     heroMainTitle.textContent = sub.title;
     heroArabicTitle.className = 'hero-arabic-title';
-    heroArabicTitle.textContent = ch.title_ar || '';
+    heroArabicTitle.textContent = fmtAshiAr(ch.title_ar || '');
 
     // Render Perenggan (Dwibahasa Selari M/A · BM · BA)
     articleContent.innerHTML = '';
@@ -1136,7 +1136,7 @@
       if (hasArabic) {
         const hdr = document.createElement('div');
         hdr.className = 'ashi-ar-panel-hdr';
-        hdr.textContent = 'النَّصُّ العَرَبِيُّ الأَصْلِيُّ';
+        hdr.textContent = fmtAshiAr('النَّصُّ العَرَبِيُّ الأَصْلِيُّ');
         arCol.appendChild(hdr);
         sub.arabic_paragraphs.forEach(arRaw => {
           const txt = fmtAshiAr(arRaw);
