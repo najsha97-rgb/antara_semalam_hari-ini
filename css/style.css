@@ -6,23 +6,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap');
 
 :root {
-  --bg-primary: #120d11;
-  --bg-secondary: #1a1217;
-  --bg-tertiary: #23161f;
-  --bg-card: rgba(26, 18, 23, 0.88);
-  --border-color: rgba(244, 114, 182, 0.22);
-  --border-focus: rgba(245, 197, 66, 0.6);
+  --bg-primary: #0b060a;
+  --bg-secondary: #140b12;
+  --bg-tertiary: #1d1019;
+  --bg-card: rgba(20, 11, 18, 0.95);
+  --border-color: rgba(244, 114, 182, 0.30);
+  --border-focus: rgba(245, 197, 66, 0.72);
   
-  --text-primary: #fdf2f4;
-  --text-secondary: #fbcfe8;
-  --text-muted: #f472b6;
+  --text-primary: #ffffff;
+  --text-secondary: #fce7f3;
+  --text-muted: #fbcfe8;
   
   --gold-light: #fef08a;
-  --gold-primary: #f5c542;
-  --gold-dark: #b48c1e;
+  --gold-primary: #fde047;
+  --gold-dark: #eab308;
   
-  --emerald-light: #34d399;
-  --emerald-primary: #059669;
+  --emerald-light: #6ee7b7;
+  --emerald-primary: #10b981;
   --emerald-dark: #064e3b;
 
   --rose-pink-light: #fce7f3;
@@ -56,13 +56,13 @@
   --border-color: rgba(244, 114, 182, 0.28);
   --border-focus: rgba(180, 140, 30, 0.6);
   
-  --text-primary: #371420;
-  --text-secondary: #831843;
-  --text-muted: #be185d;
+  --text-primary: #1a040c;
+  --text-secondary: #4a041d;
+  --text-muted: #4a041d;
   
-  --gold-light: #854d0e;
-  --gold-primary: #a16207;
-  --gold-dark: #713f12;
+  --gold-light: #4a1c04;
+  --gold-primary: #4a1c04;
+  --gold-dark: #3b1502;
 
   --rose-pink-light: #fff1f2;
   --rose-pink-primary: #ec4899;
@@ -1008,12 +1008,12 @@ body {
 }
 
 [data-theme="light"] .ar-basmallah {
-  color: #8c6b00 !important;
+  color: #3b1502 !important;
   text-shadow: none;
 }
 
 [data-theme="light"] .ar-tahmid {
-  color: #735700 !important;
+  color: #3b1502 !important;
 }
 
 @media (max-width: 640px) {
@@ -2294,8 +2294,8 @@ body::before {
 
 [data-theme="light"] .tool-pill-btn.active {
   background: #fef3c7;
-  color: #92400e;
-  border-color: #d97706;
+  color: #4a1c04;
+  border-color: #78350f;
 }
 
 .ashi-bi-grid {
@@ -2363,7 +2363,7 @@ body::before {
 }
 
 [data-theme="light"] .ashi-ar-panel-hdr {
-  color: #92400e;
+  color: #4a1c04;
 }
 
 .bi-ar-missing-note {
@@ -2379,70 +2379,96 @@ body::before {
 }
 
 
-/* ===== LIGHT MODE WCAG AA CONTRAST POLISH ===== */
+/* ===== LIGHT & DARK MODE HIGH-CONTRAST RICH INK POLISH ===== */
 [data-theme="light"] {
-  --text-muted: #831843;
-  --gold-light: #6b2f05;
-  --gold-primary: #78350f;
-  --gold-dark: #5c2804;
-  --emerald-light: #065f46;
+  --text-muted: #4a041d;
+  --gold-light: #4a1c04;
+  --gold-primary: #4a1c04;
+  --gold-dark: #3b1502;
+  --emerald-light: #022c22;
+}
+[data-theme="light"] .hero-card {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+[data-theme="light"] .content-body p,
+[data-theme="light"] .content-body li,
+[data-theme="light"] .hikmah-card-body p,
+[data-theme="light"] p,
+[data-theme="light"] li {
+  color: #1a040c;
 }
 [data-theme="light"] .stat-item span {
-  color: #5b2140;
+  color: #3b0718;
 }
 [data-theme="light"] .stat-item strong {
-  color: #065f46 !important;
+  color: #022c22 !important;
 }
 [data-theme="light"] #statMutiaraCount,
 [data-theme="light"] #resumeReadingText,
 [data-theme="light"] #heroChBadge {
-  color: #78350f !important;
+  color: #4a1c04 !important;
 }
 [data-theme="light"] .btn-copy-section,
 [data-theme="light"] .btn-action-pill,
 [data-theme="light"] .btn-quote-copy-bottom,
 [data-theme="light"] .btn-item-copy,
 [data-theme="light"] .hikmah-fiqh-badge {
-  background: rgba(5, 150, 105, 0.12);
-  border-color: rgba(4, 120, 87, 0.38);
-  color: #065f46 !important;
+  background: #d1fae5;
+  border-color: #047857;
+  color: #022c22 !important;
 }
 [data-theme="light"] .btn-copy-section.btn-print-hero,
 [data-theme="light"] .hero-reading-time,
 [data-theme="light"] .layer-btn-peradaban {
-  background: rgba(2, 132, 199, 0.12) !important;
-  border-color: rgba(3, 105, 161, 0.38) !important;
-  color: #075985 !important;
+  background: #e0f2fe !important;
+  border-color: #0369a1 !important;
+  color: #062854 !important;
 }
 [data-theme="light"] .sidebar-peradaban-promo {
-  background: linear-gradient(135deg, rgba(224, 242, 254, 0.9) 0%, rgba(254, 243, 199, 0.85) 100%) !important;
-  border-color: rgba(3, 105, 161, 0.38) !important;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.96) 0%, rgba(254, 243, 199, 0.95) 100%) !important;
+  border-color: #0369a1 !important;
 }
 [data-theme="light"] .peradaban-promo-title {
-  color: #0c4a6e !important;
+  color: #041b44 !important;
 }
 [data-theme="light"] .peradaban-promo-sub {
-  color: #78350f !important;
+  color: #4a1c04 !important;
 }
 [data-theme="light"] .peradaban-promo-badge {
-  background: #0c4a6e !important;
+  background: #041b44 !important;
   color: #f0f9ff !important;
 }
 [data-theme="light"] .btn-quote-copy {
   background: #fef3c7;
-  border-color: rgba(180, 83, 9, 0.42);
-  color: #78350f !important;
+  border-color: #78350f;
+  color: #4a1c04 !important;
 }
 [data-theme="light"] .ashi-inf-badge {
-  background: rgba(180, 83, 9, 0.14);
-  border-color: rgba(146, 64, 14, 0.42);
-  color: #78350f !important;
+  background: #fef3c7;
+  border-color: #78350f;
+  color: #4a1c04 !important;
 }
 [data-theme="light"] .ringkasan-num-badge {
   color: #ffffff;
 }
 [data-theme="light"] .ar-quote,
 [data-theme="light"] .hikmah-card-body .ar-quote,
-[data-theme="light"] .ashi-ar-para {
-  color: #451a03 !important;
+[data-theme="light"] .ashi-ar-para,
+[data-theme="light"] .ar-basmallah,
+[data-theme="light"] .ar-basmallah * {
+  color: #3b1502 !important;
+}
+[data-theme="light"] .mode-pill-btn.active {
+  background: #022c22 !important;
+  color: #ffffff !important;
+  border-color: #022c22 !important;
+}
+[data-theme="light"] .ashi-node-badge {
+  color: #4a1c04 !important;
+  border-color: #78350f !important;
+}
+:root:not([data-theme="light"]) .content-body p,
+:root:not([data-theme="light"]) .content-body li,
+:root:not([data-theme="light"]) .hikmah-card-body p {
+  color: #ffffff;
 }
