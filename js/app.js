@@ -43,6 +43,10 @@
     currentChapter: 0,
     currentSubtopic: 0,
     mode: 'layer1', // 'layer1' (Penuh), 'layer2' (Ringkasan), 'layer3' (Mutiara)
+    langMode: ['bilingual', 'melayu', 'arab'].includes(localStorage.getItem('ashi_lang_mode'))
+      ? localStorage.getItem('ashi_lang_mode')
+      : 'bilingual',
+    showTasykil: localStorage.getItem('ashi_tasykil') !== 'off',
     fontScale: 1.0,
     theme: localStorage.getItem('antara_semalam_theme') || 'dark',
     searchQuery: '',
@@ -89,6 +93,52 @@
   const resumeReadingPill = document.getElementById('resumeReadingPill');
   const resumeReadingText = document.getElementById('resumeReadingText');
   const statMutiaraCount = document.getElementById('statMutiaraCount');
+
+  const ASHI_TASHKIL_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  function fmtAshiAr(raw) {
+    const s = (raw || '').trim();
+    if (!s) return '';
+    return state.showTasykil ? s : s.replace(ASHI_TASHKIL_RE, '');
+  }
+
+  function applyAshiLangUi() {
+    document.body.classList.toggle('ashi-lang-bilingual', state.langMode === 'bilingual');
+    document.body.classList.toggle('ashi-lang-melayu', state.langMode === 'melayu');
+    document.body.classList.toggle('ashi-lang-arab', state.langMode === 'arab');
+    const langBar = document.getElementById('ashiLangBar');
+    if (langBar) {
+      langBar.style.display = state.mode === 'layer1' ? 'flex' : 'none';
+    }
+    document.querySelectorAll('#ashiLangGroup .lang-mode-btn').forEach(btn => {
+      const isAct = btn.getAttribute('data-lang') === state.langMode;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+    const tBtn = document.getElementById('tasykilToggleBtn');
+    if (tBtn) {
+      tBtn.classList.toggle('active', state.showTasykil);
+      tBtn.setAttribute('aria-pressed', state.showTasykil ? 'true' : 'false');
+      tBtn.textContent = state.showTasykil ? 'Tasykil: HIDUP' : 'Tasykil: PADAM';
+      tBtn.style.display = state.langMode === 'melayu' ? 'none' : '';
+    }
+  }
+
+  window.setAshiLangMode = function (mode) {
+    if (!['bilingual', 'melayu', 'arab'].includes(mode)) return;
+    state.langMode = mode;
+    localStorage.setItem('ashi_lang_mode', mode);
+    applyAshiLangUi();
+    renderContent();
+  };
+
+  window.toggleAshiTasykil = function () {
+    state.showTasykil = !state.showTasykil;
+    localStorage.setItem('ashi_tasykil', state.showTasykil ? 'on' : 'off');
+    applyAshiLangUi();
+    renderContent();
+  };
+
+  applyAshiLangUi();
 
   let allowProgrammaticCopy = false;
 
@@ -524,7 +574,7 @@
 
   function executeSearch(query) {
     if (!query || query.length < 2 || !appData) return [];
-    const q = query.toLowerCase();
+    const q = query.toLowerCase().replace(ASHI_TASHKIL_RE, '');
     const results = [];
 
     // 1. Cari dalam Bab & Subtopik (Versi Penuh)
@@ -541,7 +591,7 @@
               if (!pClean || pClean === '[PEMBUKAAN_RASMI]' || pClean.startsWith('<!-- PAGE') || (pClean.startsWith('*<!--') && pClean.endsWith('-->*'))) return;
 
               const rawForSearch = pClean.replace(/^\[(?:KOTAK_HIJAU|HIJAU)\]\s*/g, '');
-              if (rawForSearch.toLowerCase().includes(q)) {
+              if (rawForSearch.toLowerCase().replace(ASHI_TASHKIL_RE, '').includes(q)) {
                 matchedParagraphs++;
                 results.push({
                   type: 'bab',
@@ -552,6 +602,26 @@
                   pIdx: pIdx,
                   snippet: getSnippet(rawForSearch, query),
                   rawText: rawForSearch
+                });
+              }
+            });
+          }
+
+          // Cari dalam arabic_paragraphs juga
+          if (sub.arabic_paragraphs && matchedParagraphs === 0) {
+            sub.arabic_paragraphs.forEach((ap, pIdx) => {
+              const normAp = (ap || '').toLowerCase().replace(ASHI_TASHKIL_RE, '');
+              if (normAp.includes(q)) {
+                matchedParagraphs++;
+                results.push({
+                  type: 'bab',
+                  badge: ch.number,
+                  title: `${ch.title} — ${sub.menu_title || sub.title}`,
+                  chIdx: chIdx,
+                  sIdx: sIdx,
+                  pIdx: pIdx,
+                  snippet: `<span dir="rtl">${getSnippet(fmtAshiAr(ap), query)}</span>`,
+                  rawText: ap
                 });
               }
             });
@@ -906,15 +976,19 @@
 
     if (state.mode === 'layer3') {
       // Mod Mutiara Kata Hikmah
+      applyAshiLangUi();
       renderHikmahView();
       return;
     }
 
     if (state.mode === 'layer2') {
       // Mod Ringkasan
+      applyAshiLangUi();
       renderRingkasanView();
       return;
     }
+
+    applyAshiLangUi();
 
     // Mod Versi Penuh
     const ch = appData.chapters[state.currentChapter];
@@ -931,119 +1005,155 @@
     heroArabicTitle.className = 'hero-arabic-title';
     heroArabicTitle.textContent = ch.title_ar || '';
 
-    // Render Perenggan
+    // Render Perenggan (Dwibahasa Selari M/A · BM · BA)
     articleContent.innerHTML = '';
-    sub.paragraphs.forEach((p, pIdx) => {
-      const pClean = p.trim();
-      if (!pClean) return;
+    const hasArabic = Array.isArray(sub.arabic_paragraphs) && sub.arabic_paragraphs.length > 0;
+    const biGrid = document.createElement('div');
+    biGrid.className = 'ashi-bi-grid' + (state.langMode === 'bilingual' && hasArabic ? ' two-cols' : '');
+    const msCol = document.createElement('div');
+    msCol.className = 'ashi-col-ms';
 
-      if (pClean.startsWith('<!-- PAGE') || (pClean.startsWith('*<!--') && pClean.endsWith('-->*'))) {
-        const pageBadge = document.createElement('div');
-        pageBadge.setAttribute('data-pidx', pIdx);
-        pageBadge.style.margin = '2rem 0 1rem 0';
-        pageBadge.style.textAlign = 'center';
-        pageBadge.innerHTML = `<span style="background: rgba(52, 211, 153, 0.15); color: var(--emerald-light); font-size: 0.76rem; font-weight: 700; padding: 3px 12px; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3);">${pClean.replace(/\*|<!--|-->/g, '').trim()}</span>`;
-        articleContent.appendChild(pageBadge);
-      } else if (pClean.startsWith('[KOTAK_HIJAU]') || pClean.startsWith('[HIJAU]')) {
-        const boxWrapper = document.createElement('div');
-        boxWrapper.setAttribute('data-pidx', pIdx);
-        boxWrapper.className = 'emerald-callout-box';
+    if (state.langMode === 'bilingual' || state.langMode === 'melayu') {
+      sub.paragraphs.forEach((p, pIdx) => {
+        const pClean = p.trim();
+        if (!pClean) return;
 
-        const rawContent = pClean.replace(/^\[(?:KOTAK_HIJAU|HIJAU)\]\s*/, '');
-        const paras = rawContent.split(/\n\s*\n/);
+        if (pClean.startsWith('<!-- PAGE') || (pClean.startsWith('*<!--') && pClean.endsWith('-->*'))) {
+          const pageBadge = document.createElement('div');
+          pageBadge.setAttribute('data-pidx', pIdx);
+          pageBadge.style.margin = '2rem 0 1rem 0';
+          pageBadge.style.textAlign = 'center';
+          pageBadge.innerHTML = `<span style="background: rgba(52, 211, 153, 0.15); color: var(--emerald-light); font-size: 0.76rem; font-weight: 700; padding: 3px 12px; border-radius: 9999px; border: 1px solid rgba(52, 211, 153, 0.3);">${pClean.replace(/\*|<!--|-->/g, '').trim()}</span>`;
+          msCol.appendChild(pageBadge);
+        } else if (pClean.startsWith('[KOTAK_HIJAU]') || pClean.startsWith('[HIJAU]')) {
+          const boxWrapper = document.createElement('div');
+          boxWrapper.setAttribute('data-pidx', pIdx);
+          boxWrapper.className = 'emerald-callout-box';
 
-        paras.forEach(paraText => {
-          const pText = paraText.trim();
-          if (pText) {
-            const pElem = document.createElement('p');
-            pElem.textContent = pText;
-            boxWrapper.appendChild(pElem);
-          }
-        });
+          const rawContent = pClean.replace(/^\[(?:KOTAK_HIJAU|HIJAU)\]\s*/, '');
+          const paras = rawContent.split(/\n\s*\n/);
 
-        const copyBoxBtn = document.createElement('button');
-        copyBoxBtn.className = 'btn-quote-copy';
-        copyBoxBtn.title = 'Salin petikan ini';
-        copyBoxBtn.innerHTML = '📋 <span>Salin</span>';
-        copyBoxBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          copyToClipboard(`${rawContent}\n\n— Antara Semalam dan Hari Ini (Imam Hasan al-Banna)`, 'Petikan berjaya disalin!');
-        });
-
-        boxWrapper.appendChild(copyBoxBtn);
-        articleContent.appendChild(boxWrapper);
-      } else if (pClean.startsWith('[PEMBUKAAN_RASMI]')) {
-        const openingWrapper = document.createElement('div');
-        openingWrapper.setAttribute('data-pidx', pIdx);
-        openingWrapper.className = 'risalah-opening-banner';
-        openingWrapper.innerHTML = `
-          <div class="ar-basmallah" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
-          <div class="ar-tahmid" dir="rtl">الحمد لله و صلى الله على سيدنا محمد الفاتح الخاتم , و على آله و صحبه وسلم تسليما كثيرا</div>
-        `;
-        articleContent.appendChild(openingWrapper);
-      } else if (pClean.startsWith('"') || pClean.startsWith('“') || pClean.startsWith('”') || pClean.startsWith('«') || pClean.startsWith('> ') || pClean.includes('«')) {
-        const quoteWrapper = document.createElement('div');
-        quoteWrapper.setAttribute('data-pidx', pIdx);
-        quoteWrapper.className = 'quote-wrapper';
-
-        const quoteBox = document.createElement('blockquote');
-        const cleanText = pClean.replace(/^>\s*/, '');
-
-        if (cleanText.includes('«') && cleanText.includes('»')) {
-          // Asingkan teks Arab « ... » bertashkeel (font Amiri Gold, RTL) dan terjemahan rumi (Italic)
-          let htmlContent = cleanText.replace(/«\s*([\s\S]*?)\s*»/g, (match, arText) => {
-            return `<div class="ar-quote" dir="rtl">${arText.trim()}</div>`;
+          paras.forEach(paraText => {
+            const pText = paraText.trim();
+            if (pText) {
+              const pElem = document.createElement('p');
+              pElem.textContent = pText;
+              boxWrapper.appendChild(pElem);
+            }
           });
 
-          const parts = htmlContent.split(/\n\s*\n/);
-          if (parts.length > 1) {
-            const arPart = parts[0];
-            const transPart = parts.slice(1).join('<br><br>').trim();
-            // Formatkan teks terjemahan secara Italic
-            const cleanTrans = transPart
-              .replace(/^\*\\?"?([\s\S]*?)\\?"?\*\s*(\([^)]+\))?$/, (m, t, ref) => {
-                return `<em>"${t.replace(/\\"/g, '"').trim()}"</em> ${ref || ''}`;
-              })
-              .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+          const copyBoxBtn = document.createElement('button');
+          copyBoxBtn.className = 'btn-quote-copy';
+          copyBoxBtn.title = 'Salin petikan ini';
+          copyBoxBtn.innerHTML = '📋 <span>Salin</span>';
+          copyBoxBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyToClipboard(`${rawContent}\n\n— Antara Semalam dan Hari Ini (Imam Hasan al-Banna)`, 'Petikan berjaya disalin!');
+          });
 
-            quoteBox.innerHTML = `${arPart}<div class="hikmah-trans-text">${cleanTrans}</div>`;
+          boxWrapper.appendChild(copyBoxBtn);
+          msCol.appendChild(boxWrapper);
+        } else if (pClean.startsWith('[PEMBUKAAN_RASMI]')) {
+          const openingWrapper = document.createElement('div');
+          openingWrapper.setAttribute('data-pidx', pIdx);
+          openingWrapper.className = 'risalah-opening-banner';
+          openingWrapper.innerHTML = `
+            <div class="ar-basmallah" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+            <div class="ar-tahmid" dir="rtl">الحمد لله و صلى الله على سيدنا محمد الفاتح الخاتم , و على آله و صحبه وسلم تسليما كثيرا</div>
+          `;
+          msCol.appendChild(openingWrapper);
+        } else if (pClean.startsWith('"') || pClean.startsWith('“') || pClean.startsWith('”') || pClean.startsWith('«') || pClean.startsWith('> ') || pClean.includes('«')) {
+          const quoteWrapper = document.createElement('div');
+          quoteWrapper.setAttribute('data-pidx', pIdx);
+          quoteWrapper.className = 'quote-wrapper';
+
+          const quoteBox = document.createElement('blockquote');
+          const cleanText = pClean.replace(/^>\s*/, '');
+
+          if (cleanText.includes('«') && cleanText.includes('»')) {
+            // Asingkan teks Arab « ... » bertashkeel (font Amiri Gold, RTL) dan terjemahan rumi (Italic)
+            let htmlContent = cleanText.replace(/«\s*([\s\S]*?)\s*»/g, (match, arText) => {
+              return `<div class="ar-quote" dir="rtl">${arText.trim()}</div>`;
+            });
+
+            const parts = htmlContent.split(/\n\s*\n/);
+            if (parts.length > 1) {
+              const arPart = parts[0];
+              const transPart = parts.slice(1).join('<br><br>').trim();
+              // Formatkan teks terjemahan secara Italic
+              const cleanTrans = transPart
+                .replace(/^\*\\?"?([\s\S]*?)\\?"?\*\s*(\([^)]+\))?$/, (m, t, ref) => {
+                  return `<em>"${t.replace(/\\"/g, '"').trim()}"</em> ${ref || ''}`;
+                })
+                .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+              quoteBox.innerHTML = `${arPart}<div class="hikmah-trans-text">${cleanTrans}</div>`;
+            } else {
+              quoteBox.innerHTML = htmlContent;
+            }
           } else {
-            quoteBox.innerHTML = htmlContent;
+            quoteBox.textContent = cleanText;
           }
+
+          const copyQuoteBtn = document.createElement('button');
+          copyQuoteBtn.className = 'btn-quote-copy';
+          copyQuoteBtn.title = 'Salin petikan ini';
+          copyQuoteBtn.innerHTML = '📋 <span>Salin</span>';
+          copyQuoteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyToClipboard(`${cleanText}\n\n— Antara Semalam dan Hari Ini (Imam Hasan al-Banna)`, 'Petikan berjaya disalin!');
+          });
+
+          quoteWrapper.appendChild(quoteBox);
+          quoteWrapper.appendChild(copyQuoteBtn);
+          msCol.appendChild(quoteWrapper);
+        } else if (/^(?:i|ii|iii|iv|v|vi|vii)\)/i.test(pClean)) {
+          const h4El = document.createElement('h4');
+          h4El.setAttribute('data-pidx', pIdx);
+          h4El.style.color = 'var(--gold-primary)';
+          h4El.style.fontSize = '1.1rem';
+          h4El.style.fontWeight = '700';
+          h4El.style.margin = '2.2rem 0 0.75rem 0';
+          h4El.style.paddingBottom = '6px';
+          h4El.style.borderBottom = '1px solid rgba(245, 197, 66, 0.25)';
+          h4El.textContent = pClean;
+          msCol.appendChild(h4El);
         } else {
-          quoteBox.textContent = cleanText;
+          const paraEl = document.createElement('p');
+          paraEl.setAttribute('data-pidx', pIdx);
+          paraEl.textContent = pClean;
+          msCol.appendChild(paraEl);
         }
+      });
+      biGrid.appendChild(msCol);
+    }
 
-        const copyQuoteBtn = document.createElement('button');
-        copyQuoteBtn.className = 'btn-quote-copy';
-        copyQuoteBtn.title = 'Salin petikan ini';
-        copyQuoteBtn.innerHTML = '📋 <span>Salin</span>';
-        copyQuoteBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          copyToClipboard(`${cleanText}\n\n— Antara Semalam dan Hari Ini (Imam Hasan al-Banna)`, 'Petikan berjaya disalin!');
+    if ((state.langMode === 'bilingual' && hasArabic) || state.langMode === 'arab') {
+      const arCol = document.createElement('div');
+      arCol.className = 'ashi-col-ar';
+      arCol.setAttribute('dir', 'rtl');
+      arCol.setAttribute('lang', 'ar');
+      if (hasArabic) {
+        const hdr = document.createElement('div');
+        hdr.className = 'ashi-ar-panel-hdr';
+        hdr.textContent = 'النَّصُّ العَرَبِيُّ الأَصْلِيُّ';
+        arCol.appendChild(hdr);
+        sub.arabic_paragraphs.forEach(arRaw => {
+          const txt = fmtAshiAr(arRaw);
+          if (!txt) return;
+          const pAr = document.createElement('p');
+          pAr.className = 'ashi-ar-para';
+          pAr.setAttribute('dir', 'rtl');
+          pAr.textContent = txt;
+          arCol.appendChild(pAr);
         });
-
-        quoteWrapper.appendChild(quoteBox);
-        quoteWrapper.appendChild(copyQuoteBtn);
-        articleContent.appendChild(quoteWrapper);
-      } else if (/^(?:i|ii|iii|iv|v|vi|vii)\)/i.test(pClean)) {
-        const h4El = document.createElement('h4');
-        h4El.setAttribute('data-pidx', pIdx);
-        h4El.style.color = 'var(--gold-primary)';
-        h4El.style.fontSize = '1.1rem';
-        h4El.style.fontWeight = '700';
-        h4El.style.margin = '2.2rem 0 0.75rem 0';
-        h4El.style.paddingBottom = '6px';
-        h4El.style.borderBottom = '1px solid rgba(245, 197, 66, 0.25)';
-        h4El.textContent = pClean;
-        articleContent.appendChild(h4El);
       } else {
-        const paraEl = document.createElement('p');
-        paraEl.setAttribute('data-pidx', pIdx);
-        paraEl.textContent = pClean;
-        articleContent.appendChild(paraEl);
+        arCol.innerHTML = '<div class="bi-ar-missing-note" dir="ltr">Bahagian ini ialah ringkasan 27 prinsip penterjemah dalam Bahasa Melayu. Pilih <strong>Selari M/A</strong> atau <strong>BM</strong> untuk membacanya.</div>';
       }
-    });
+      biGrid.appendChild(arCol);
+    }
+
+    articleContent.appendChild(biGrid);
 
     if (sub.infographic) {
       const infContainer = document.createElement('div');
