@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" href="./favicon.png?v=52">
   <link rel="apple-touch-icon" href="./icon-192.png?v=52">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=55_backdrop_light_dark">
+  <link rel="stylesheet" href="./css/style.css?v=59_nav_home">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,6 +167,7 @@
       <!-- Bottom Nav Buttons -->
       <div class="bottom-nav-bar" id="bottomNav">
         <button class="nav-pill-btn" id="btnPrevSub" disabled>← Bab Sebelum</button>
+        <button type="button" class="nav-pill-btn nav-pill-btn--home" id="footerHomeBtn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
         <button class="nav-pill-btn" id="btnNextSub">Bab Seterusnya →</button>
       </div>
 
@@ -361,7 +362,7 @@
   <!-- PWA Data Script -->
   <script src="./data/antara_semalam_data.js?v=53_tts_mutiara_32"></script>
   <!-- Main Application Script -->
-  <script src="./js/app.js?v=53_tts_mutiara_32"></script>
+  <script src="./js/app.js?v=59_nav_home"></script>
 
   <!-- Service Worker Registration -->
   <script>
@@ -389,6 +390,7 @@
     checkWidth();
   </script>
 
+  <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 
 </html>

@@ -296,6 +296,40 @@
     }
   }
 
+  function smartScrollToY(targetY) {
+    const clamped = Math.max(0, Math.round(targetY));
+    const dist = Math.abs(clamped - window.scrollY);
+    window.scrollTo({ top: clamped, behavior: dist > 2200 ? 'instant' : 'smooth' });
+  }
+
+  function scrollToReadingTarget(preferredEl) {
+    requestAnimationFrame(() => {
+      const header = document.querySelector('.top-header');
+      const headerH = header ? header.getBoundingClientRect().height : 68;
+      const anchor = preferredEl || articleContent || readerHero;
+      if (anchor && anchor.style.display !== 'none') {
+        const y = anchor.getBoundingClientRect().top + window.scrollY;
+        smartScrollToY(y - headerH - 12);
+      } else {
+        smartScrollToY(0);
+      }
+    });
+  }
+
+  function goHomeToFrontpage() {
+    stopArabicSpeech();
+    closeSidebarMobile();
+    state.currentChapter = 0;
+    state.currentSubtopic = 0;
+    state.mode = 'layer1';
+    if (btnModePenuh) btnModePenuh.classList.add('active');
+    if (btnModeRingkasan) btnModeRingkasan.classList.remove('active');
+    if (btnModeHikmah) btnModeHikmah.classList.remove('active');
+    renderContent();
+    renderSidebar();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   function setupEventListeners() {
     // Mobile Menu Toggle
     if (mobileMenuToggle) {
@@ -379,12 +413,27 @@
       });
     }
 
-    // Bottom Navigation
+    // Bottom Navigation & Home
     if (btnPrevSub) {
       btnPrevSub.addEventListener('click', navigatePrev);
     }
     if (btnNextSub) {
       btnNextSub.addEventListener('click', navigateNext);
+    }
+    const footerHomeBtn = document.getElementById('footerHomeBtn');
+    if (footerHomeBtn) {
+      footerHomeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        goHomeToFrontpage();
+      });
+    }
+    const brandHomeBtn = document.getElementById('brandHomeBtn');
+    if (brandHomeBtn) {
+      brandHomeBtn.style.cursor = 'pointer';
+      brandHomeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        goHomeToFrontpage();
+      });
     }
 
     // Copy Section Button
@@ -417,7 +466,13 @@
     if (window.innerWidth <= 900) {
       closeSidebarMobile();
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (newMode === 'layer2') {
+      scrollToReadingTarget(ringkasanSection);
+    } else if (newMode === 'layer3') {
+      scrollToReadingTarget(hikmahSection);
+    } else {
+      scrollToReadingTarget(articleContent);
+    }
   }
 
   // ==========================================================================
@@ -815,9 +870,15 @@
           e.stopPropagation();
           state.currentChapter = chIdx;
           state.currentSubtopic = sIdx;
+          if (state.mode !== 'layer1') {
+            state.mode = 'layer1';
+            if (btnModePenuh) btnModePenuh.classList.add('active');
+            if (btnModeRingkasan) btnModeRingkasan.classList.remove('active');
+            if (btnModeHikmah) btnModeHikmah.classList.remove('active');
+          }
           renderContent();
           renderSidebar();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToReadingTarget(articleContent);
           if (window.innerWidth <= 900) {
             closeSidebarMobile();
           }
@@ -1579,7 +1640,7 @@
     }
     renderContent();
     renderSidebar();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToReadingTarget(articleContent);
   }
 
   function navigateNext() {
@@ -1592,7 +1653,7 @@
     }
     renderContent();
     renderSidebar();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToReadingTarget(articleContent);
   }
 
   if ('speechSynthesis' in window) {

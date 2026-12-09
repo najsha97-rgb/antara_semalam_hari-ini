@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v58-og-preview';
+const CACHE_NAME = 'antara-semalam-v60-baqarah';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css',
@@ -15,7 +15,8 @@ const ASSETS_TO_CACHE = [
   './images/hero-bg-dark.jpg',
   './favicon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './js/baqarah-player.js?v=1',
 ];
 
 async function toCleanResponse(response) {
@@ -66,6 +67,7 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.headers.has('range') || /\.mp3(\?|$)/i.test(e.request.url)) return;
   if (e.request.method !== 'GET') return;
 
   // 1. Permintaan navigasi halaman: sentiasa muat laluan kanonik './' elak 308 redirect Cloudflare
