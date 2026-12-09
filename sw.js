@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v75-quiz5jenis';
+const CACHE_NAME = 'antara-semalam-v75-quiz5jenis-v2';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css?v=75_quiz5jenis',
