@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v68-typofix';
+const CACHE_NAME = 'antara-semalam-v69-c7s1fix';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css',
