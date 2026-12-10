@@ -35,6 +35,7 @@
     if (e.key === 'Escape') {
       window.closePeradabanModal();
       if (typeof closeQuizLockModal === 'function') closeQuizLockModal();
+      if (typeof window.closeTranslitModal === 'function') window.closeTranslitModal();
     }
   });
 
@@ -1886,6 +1887,113 @@
   if (quizLockModalEl) quizLockModalEl.addEventListener('click', (e) => {
     if (e.target === quizLockModalEl) closeQuizLockModal();
   });
+
+  const TRANSLIT_CONSONANTS = [
+    ['ا / أ / إ', '— (awal) / ’', 'Aḥmad, Islām, al-Qur’ān, al-ams'],
+    ['ب', 'b', 'bāb, bayn al-ams, al-Bannā'],
+    ['ت', 't', 'al-Tawbah, tarbiyah, tawḥīd'],
+    ['ث', 'th', 'thawābit, al-tsawrah, ḥadīth'],
+    ['ج', 'j', 'jihād, jamā‘ah, al-Jāmi‘ah'],
+    ['ح', 'ḥ', 'Ḥasan, al-Ḥijr, Muḥammad'],
+    ['خ', 'kh', 'khātimah, khilāfah, akhlāq'],
+    ['د', 'd', 'da‘wah, al-dīn, al-dunyā'],
+    ['ذ', 'dh', 'al-dhikr, dhimmah, al-nadhīr'],
+    ['ر', 'r', 'risālah, al-Rūm, raḥmah'],
+    ['ز', 'z', 'zamān, zakāh, al-mīzān'],
+    ['س', 's', 'siyāsah, al-salām, sakīnah'],
+    ['ش', 'sy', 'syarī‘ah, al-syahīd, syūrā'],
+    ['ص', 'ṣ', 'al-Ṣaff, ṣabr, maṣlaḥah'],
+    ['ض', 'ḍ', 'farḍ, ḍarūrah, ḥaḍārah'],
+    ['ط', 'ṭ', 'ṭarīq, ṭā‘ah, sulṭān'],
+    ['ظ', 'ẓ', 'niẓām, ẓāhir, muḥāfaẓah'],
+    ['ع', '‘', 'al-‘Ankabūt, al-A‘rāf, syar‘ī'],
+    ['غ', 'gh', 'al-maghrib, ghāyah, ghuluw'],
+    ['ف', 'f', 'fiqh, farḍ, falāsifah'],
+    ['ق', 'q', 'al-Qaṣaṣ, al-Qur’ān, qiyādah'],
+    ['ك', 'k', 'al-kitāb, kitāb, ḥikmah'],
+    ['ل', 'l', 'li-llāh, al-‘adl, al-lughah'],
+    ['م', 'm', 'ma‘rūf, ummah, madaniyyah'],
+    ['ن', 'n', 'al-nūr, al-nās, naṣr'],
+    ['هـ', 'h', 'himmah, hidāyah, hijrah'],
+    ['و', 'w', 'waḥy, watan, al-yawm'],
+    ['ي', 'y', 'al-yawm, islāmiyyah, yaqīn'],
+    ['ة', 'h / t', 'risālah (waqaf) · risālat al-ummah (iḍāfah)'],
+    ['ء', '’', 'al-Qur’ān, ‘ulamā’, syuhadā’'],
+  ];
+
+  function renderTranslitModal() {
+    const body = document.getElementById('translitModalBody');
+    if (!body) return;
+    const half = Math.ceil(TRANSLIT_CONSONANTS.length / 2);
+    const renderRows = (rows) => rows.map(([ar, rumi, ex]) => `
+      <tr>
+        <td class="translit-ar-glyph" dir="rtl" lang="ar">${escapeHtml(ar)}</td>
+        <td><span class="translit-rumi-code">${escapeHtml(rumi)}</span></td>
+        <td><em>${escapeHtml(ex)}</em></td>
+      </tr>
+    `).join('');
+    body.innerHTML = `
+      <div class="translit-intro">
+        <h2>Piawaian Transliterasi Arab–Rumi <em>Bayn al-Ams wa al-Yawm (ASHI)</em></h2>
+        <div class="translit-intro-p">Aplikasi ini menggunakan sistem transliterasi ilmiah <strong>Akademik Nusantara / JAKIM–DBP</strong> (berasaskan jadual Library of Congress dengan penyesuaian konsonan Melayu seperti <strong>sy</strong> bagi <em>ش</em>), agar bacaan istilah risalah Imam Ḥasan al-Bannā dan nama surah kekal seragam.</div>
+      </div>
+      <div>
+        <h3 class="translit-section-title">1. Jadual Padanan Konsonan Arab – Rumi (30 Huruf &amp; Tanda)</h3>
+        <div class="translit-two-col">
+          <div class="translit-table-wrap"><table class="translit-table"><thead><tr><th>Huruf</th><th>Rumi</th><th>Contoh dalam Aplikasi</th></tr></thead><tbody>${renderRows(TRANSLIT_CONSONANTS.slice(0, half))}</tbody></table></div>
+          <div class="translit-table-wrap"><table class="translit-table"><thead><tr><th>Huruf</th><th>Rumi</th><th>Contoh dalam Aplikasi</th></tr></thead><tbody>${renderRows(TRANSLIT_CONSONANTS.slice(half))}</tbody></table></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="translit-section-title">2. Vokal Pendek, Vokal Panjang (Mad), Diftong &amp; Syaddah</h3>
+        <div class="translit-table-wrap">
+          <table class="translit-table">
+            <thead><tr><th>Kategori</th><th>Tanda / Gabungan</th><th>Padanan Rumi</th><th>Contoh Penggunaan</th></tr></thead>
+            <tbody>
+              <tr><td>Vokal Pendek</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">فَتْحَة · كَسْرَة · ضَمَّة</span></td><td><span class="translit-rumi-code">a · i · u</span></td><td><em>bayn, al-ḥijr, ma‘rūf</em></td></tr>
+              <tr><td>Vokal Panjang (Mad)</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">ا / ى · ي · و</span></td><td><span class="translit-rumi-code">ā · ī · ū</span></td><td><em>risālah, al-Rūm, syūrā</em></td></tr>
+              <tr><td>Diftong</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">ـَوْ · ـَيْ</span></td><td><span class="translit-rumi-code">aw · ay</span></td><td><em>al-yawm, bayn, al-Tawbah</em></td></tr>
+              <tr><td>Syaddah / Tasydīd</td><td>Huruf berganda</td><td><span class="translit-rumi-code">nn, ṣṣ, -iyy / -iyyah</span></td><td><em>al-Bannā, al-Ṣaff, islāmiyyah</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="translit-section-title">3. Kaedah Penulisan &amp; Penyelarasan Bahasa Melayu</h3>
+        <ul class="translit-rules-list">
+          <li><strong>Kata Sandang (<em>Alif-Lām</em> / الـ):</strong> Ditulis secara seragam dengan <strong>al-</strong> tanpa asimilasi syamsiah demi menjaga akar kata Arab (cth: <em>al-Rūm</em>, <em>al-Tawbah</em>, <em>al-Ṣaff</em>, <em>al-Syahīd</em>).</li>
+          <li><strong>Pembezaan <em>‘Ayn</em> (‘) dan <em>Hamzah</em> (’):</strong> Konsonan <strong>ع</strong> diwakili koma terbalik membuka (<strong>‘</strong>, cth: <em>al-‘Ankabūt</em>, <em>ma‘rūf</em>, <em>syar‘ī</em>), manakala hamzah tengah/akhir <strong>ء</strong> diwakili apostrof menutup (<strong>’</strong>, cth: <em>al-Qur’ān</em>, <em>‘ulamā’</em>).</li>
+          <li><strong>Kata Pinjaman DBP vs Istilah Teknikal:</strong> Kata serapan baku DBP dikekalkan selesa dibaca dalam prosa Melayu (<em>al-Quran, hadis, solat, jihad, dakwah, tarbiah</em>), manakala judul, nama surah, nama tokoh dan istilah khusus Arab menggunakan transliterasi penuh.</li>
+        </ul>
+      </div>
+    `;
+  }
+
+  window.openTranslitModal = function () {
+    renderTranslitModal();
+    const modal = document.getElementById('translitModal');
+    if (modal) {
+      modal.style.display = 'flex';
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+  };
+
+  window.closeTranslitModal = function () {
+    const modal = document.getElementById('translitModal');
+    if (modal) {
+      modal.classList.remove('show');
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  };
+
+  const translitModalEl = document.getElementById('translitModal');
+  if (translitModalEl) {
+    translitModalEl.addEventListener('click', (e) => {
+      if (e.target === translitModalEl) window.closeTranslitModal();
+    });
+  }
 
   function typeLabel(t) {
     if (t === 'single') return '1. MCQ Jawapan Tunggal';

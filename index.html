@@ -6,30 +6,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="theme-color" content="#120d11">
   <meta name="description"
-    content="Aplikasi Web PWA Rasmi: Antara Semalam dan Hari Ini (بين الأمس واليوم) oleh Al-Imam Asy-Syahid Hasan al-Banna.">
+    content="Aplikasi Web PWA Rasmi: Antara Semalam dan Hari Ini (بين الأمس واليوم) oleh Al-Imam Al-Syahīd Ḥasan al-Bannā.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Antara Semalam dan Hari Ini | Imam Hasan al-Banna</title>
+  <title>Antara Semalam dan Hari Ini | Imam Ḥasan al-Bannā</title>
 
   <!-- Open Graph / Facebook / WhatsApp / Telegram Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://najsha97-rgb.github.io/antara_semalam_hari-ini/">
-  <meta property="og:title" content="Antara Semalam dan Hari Ini | Imam Hasan al-Banna">
-  <meta property="og:description" content="Aplikasi Web PWA Rasmi: Antara Semalam dan Hari Ini (بين الأمس واليوم) oleh Al-Imam Asy-Syahid Hasan al-Banna.">
+  <meta property="og:title" content="Antara Semalam dan Hari Ini | Imam Ḥasan al-Bannā">
+  <meta property="og:description" content="Aplikasi Web PWA Rasmi: Antara Semalam dan Hari Ini (بين الأمس واليوم) oleh Al-Imam Al-Syahīd Ḥasan al-Bannā.">
   <meta property="og:image" content="https://najsha97-rgb.github.io/antara_semalam_hari-ini/icon-512.png">
   <meta property="og:image:type" content="image/png">
 
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://najsha97-rgb.github.io/antara_semalam_hari-ini/">
-  <meta name="twitter:title" content="Antara Semalam dan Hari Ini | Imam Hasan al-Banna">
-  <meta name="twitter:description" content="Aplikasi Web PWA Rasmi: Antara Semalam dan Hari Ini (بين الأمس واليوم) oleh Al-Imam Asy-Syahid Hasan al-Banna.">
+  <meta name="twitter:title" content="Antara Semalam dan Hari Ini | Imam Ḥasan al-Bannā">
+  <meta name="twitter:description" content="Aplikasi Web PWA Rasmi: Antara Semalam dan Hari Ini (بين الأمس واليوم) oleh Al-Imam Al-Syahīd Ḥasan al-Bannā.">
   <meta name="twitter:image" content="https://najsha97-rgb.github.io/antara_semalam_hari-ini/icon-512.png">
 
   <link rel="icon" type="image/png" href="./favicon.png?v=52">
   <link rel="apple-touch-icon" href="./icon-192.png?v=52">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=75_quiz5jenis">
+  <link rel="stylesheet" href="./css/style.css?v=76_translit">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,6 +55,9 @@
       <button class="layer-btn-peradaban" id="btnHeaderPeradaban" title="Wawasan Ummah Fadhilah &amp; PBI"
         onclick="openPeradabanModal()">
         <span>🌍</span> <span>Ummah Fadhilah &amp; PBI</span>
+      </button>
+      <button class="btn-icon btn-translit-pill" id="openTranslitBtn" type="button" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" aria-label="Buka Kaedah Transliterasi Arab–Rumi" onclick="openTranslitModal()">
+        <svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Transliterasi</span>
       </button>
       <button class="btn-icon" id="btnHeaderSearch" title="Carian Pantas">🔍</button>
       <button class="btn-icon" id="btnFontDec" title="Kecilkan Fon">A-</button>
@@ -208,7 +211,7 @@
           aria-label="Tutup">✕</button>
       </div>
       <h3 class="peradaban-modal-title">Ummah Fadhilah &amp; Peradaban Baru Islam</h3>
-      <p class="peradaban-modal-subtitle">Sumbangan Risalah Antara Semalam dan Hari Ini (Al-Imam Asy-Syahid Hasan
+      <p class="peradaban-modal-subtitle">Sumbangan Risalah Antara Semalam dan Hari Ini (Al-Imam Al-Syahīd Hasan
         al-Banna) Sebagai Dokumen Induk Gagasan Kebangkitan Ummah</p>
 
       <!-- Pautan Fail Dokumen PDF Sedia Digunakan (Satu Baris Sahaja) -->
@@ -256,7 +259,7 @@
           </div>
           <p class="peradaban-desc-text">
             Risalah <strong>Antara Semalam dan Hari Ini</strong> (<em>Bayna al-Ams wa al-Yawm</em>) karangan Al-Imam
-            Asy-Syahid Hasan al-Banna merupakan dokumen induk gagasan kebangkitan umat pasca-kejatuhan Khilafah Islamiah
+            Al-Syahīd Ḥasan al-Bannā merupakan dokumen induk gagasan kebangkitan umat pasca-kejatuhan Khilafah Islamiah
             pada tahun 1924. Ia membedah sejarah: <strong>Semalam</strong> (kegemilangan peradaban Islam awal),
             <strong>Hari Ini</strong> (punca kelemahan dalaman dan cengkaman penjajahan Barat), serta
             <strong>Esok</strong> (kebangkitan semula di bawah panji Islam).
@@ -389,11 +392,26 @@
     </div>
   </div>
 
+  <!-- Modal Kaedah Transliterasi -->
+  <div class="search-results-overlay" id="translitModal" style="display:none;align-items:center;justify-content:center;" role="dialog" aria-modal="true" aria-labelledby="translitModalTitle">
+    <div class="translit-modal-card">
+      <div class="translit-modal-head">
+        <div class="translit-modal-title" id="translitModalTitle">Kaedah Transliterasi Arab–Rumi Aplikasi</div>
+        <button type="button" class="fq-btn" id="closeTranslitModal" onclick="closeTranslitModal()" aria-label="Tutup Kaedah Transliterasi">✕</button>
+      </div>
+      <div class="translit-modal-body" id="translitModalBody"></div>
+      <div class="translit-modal-foot">
+        <span class="translit-foot-note">Piawaian Akademik · JAKIM / DBP — <em>Bayn al-Ams wa al-Yawm</em></span>
+        <button type="button" class="fq-btn primary" id="footerCloseTranslitModal" onclick="closeTranslitModal()">✕ Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PWA Data Script -->
-  <script src="./data/antara_semalam_data.js?v=75_quiz5jenis"></script>
-  <script src="./data/ashi_quiz.js?v=75_quiz5jenis"></script>
+  <script src="./data/antara_semalam_data.js?v=76_translit"></script>
+  <script src="./data/ashi_quiz.js?v=76_translit"></script>
   <!-- Main Application Script -->
-  <script src="./js/app.js?v=75_quiz5jenis"></script>
+  <script src="./js/app.js?v=76_translit"></script>
 
   <!-- Service Worker Registration -->
   <script>
