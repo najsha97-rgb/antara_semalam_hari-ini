@@ -3,11 +3,11 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v76-translit';
+const CACHE_NAME = 'antara-semalam-v77-drawer';
 const ASSETS_TO_CACHE = [
   './',
-  './css/style.css?v=76_translit',
-  './js/app.js?v=76_translit',
+  './css/style.css?v=77_drawer',
+  './js/app.js?v=77_drawer',
   './data/antara_semalam_data.js?v=76_translit',
   './data/ashi_quiz.js?v=76_translit',
   './data/antara_semalam_data.json',

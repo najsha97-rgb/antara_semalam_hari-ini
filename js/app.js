@@ -539,7 +539,7 @@
     renderSidebar();
 
     // Di telefon pintar (mobile <= 900px), tutup sidebar ke tepi apabila mod ditekan
-    if (window.innerWidth <= 900) {
+    if (window.innerWidth <= 1024) {
       closeSidebarMobile();
     }
     if (newMode === 'layer2') {
@@ -823,7 +823,7 @@
       state.currentSubtopic = res.sIdx;
       renderContent();
 
-      if (window.innerWidth <= 900) {
+      if (window.innerWidth <= 1024) {
         closeSidebarMobile();
       }
 
@@ -843,7 +843,7 @@
 
     } else if (res.type === 'ringkasan') {
       switchMode('layer2');
-      if (window.innerWidth <= 900) {
+      if (window.innerWidth <= 1024) {
         closeSidebarMobile();
       }
       setTimeout(() => {
@@ -863,7 +863,7 @@
 
     } else if (res.type === 'hikmah') {
       switchMode('layer3');
-      if (window.innerWidth <= 900) {
+      if (window.innerWidth <= 1024) {
         closeSidebarMobile();
       }
       setTimeout(() => {
@@ -926,7 +926,7 @@
       if (sBtn) {
         sBtn.addEventListener('click', () => {
           downloadRingkasanFile();
-          if (window.innerWidth <= 900) {
+          if (window.innerWidth <= 1024) {
             closeSidebarMobile();
           }
         });
@@ -990,7 +990,7 @@
           renderContent();
           renderSidebar();
           scrollToReadingTarget(articleContent);
-          if (window.innerWidth <= 900) {
+          if (window.innerWidth <= 1024) {
             closeSidebarMobile();
           }
         });
