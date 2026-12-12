@@ -3,17 +3,24 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v77-drawer';
+const CACHE_NAME = 'antara-semalam-v78-extras';
 const ASSETS_TO_CACHE = [
   './',
-  './css/style.css?v=77_drawer',
-  './js/app.js?v=77_drawer',
-  './data/antara_semalam_data.js?v=76_translit',
-  './data/ashi_quiz.js?v=76_translit',
+  './css/style.css?v=78_extras',
+  './js/app.js?v=78_extras',
+  './data/antara_semalam_data.js?v=78_extras',
+  './data/ashi_quiz.js?v=78_extras',
+  './data/ashi_extras.js?v=78_extras',
   './data/antara_semalam_data.json',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
+  './images/infografik-01.svg',
+  './images/infografik-02.svg',
+  './images/infografik-03.svg',
+  './images/infografik-04.svg',
+  './images/infografik-05.svg',
+  './images/infografik-06.svg',
   './favicon.png',
   './icon-192.png',
   './icon-512.png',

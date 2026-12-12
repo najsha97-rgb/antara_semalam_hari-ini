@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" href="./favicon.png?v=52">
   <link rel="apple-touch-icon" href="./icon-192.png?v=52">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=77_drawer">
+  <link rel="stylesheet" href="./css/style.css?v=78_extras">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,10 +89,13 @@
 
       <!-- Mode Selector Pills -->
       <div class="mode-pill-bar">
-        <button class="mode-pill-btn active" id="btnModePenuh">📖 Versi Penuh</button>
+        <button class="mode-pill-btn active" id="btnModePenuh">📖 Penuh</button>
         <button class="mode-pill-btn" id="btnModeRingkasan">⚡ Ringkasan</button>
         <button class="mode-pill-btn" id="btnModeHikmah">💎 Mutiara</button>
         <button class="mode-pill-btn" id="btnModeKuiz">📝 Kuiz (72)</button>
+        <button class="mode-pill-btn" id="btnModeModul">🗺️ Modul &amp; Peta</button>
+        <button class="mode-pill-btn" id="btnModeGlosari">📖 Glosari</button>
+        <button class="mode-pill-btn" id="btnModeArkib">🗂️ Arkib &amp; Dalil</button>
       </div>
 
       <!-- Quick Access: Wawasan Ummah Fadhilah & PBI (Dokumen Am & Khas) -->
@@ -188,6 +191,11 @@
 
       <!-- Kuiz Interaktif Section -->
       <section id="quizSection" style="display: none;">
+        <!-- Rendered by app.js -->
+      </section>
+
+      <!-- Modul, Glosari & Arkib Extras Section -->
+      <section id="extrasSection" style="display: none;">
         <!-- Rendered by app.js -->
       </section>
 
@@ -323,7 +331,7 @@
             <span class="tarbiah-pillar-icon">🇲🇾</span>
             <div class="tarbiah-pillar-titles">
               <h4>3. Doktrin Wataniyyah Berpaksikan Akidah (Fasal 5)</h4>
-              <span class="tarbiah-pillar-tag">Wataniyyatul Khidmah vs Ta'asub</span>
+              <span class="tarbiah-pillar-tag">Wataniyyatul Khidmah vs Taksub</span>
             </div>
           </div>
           <p class="peradaban-desc-text">
@@ -416,10 +424,11 @@
   </div>
 
   <!-- PWA Data Script -->
-  <script src="./data/antara_semalam_data.js?v=76_translit"></script>
-  <script src="./data/ashi_quiz.js?v=76_translit"></script>
+  <script src="./data/antara_semalam_data.js?v=78_extras"></script>
+  <script src="./data/ashi_quiz.js?v=78_extras"></script>
+  <script src="./data/ashi_extras.js?v=78_extras"></script>
   <!-- Main Application Script -->
-  <script src="./js/app.js?v=77_drawer"></script>
+  <script src="./js/app.js?v=78_extras"></script>
 
   <!-- Service Worker Registration -->
   <script>

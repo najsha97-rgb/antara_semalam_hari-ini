@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="840" height="500" role="img" aria-label="3 Rukun Wasilah, Jati Diri &amp; 27 Prinsip">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b060a"/>
+      <stop offset="55%" stop-color="#140b12"/>
+      <stop offset="100%" stop-color="#06281e"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="500" rx="18" fill="url(#bgGrad)"/>
+  <rect x="10" y="10" width="820" height="480" rx="14" fill="none" stroke="url(#goldBar)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="40" y="30" width="210" height="26" rx="13" fill="rgba(16,185,129,0.16)" stroke="#6ee7b7" stroke-opacity="0.5"/>
+  <text x="145" y="47" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">INFOGRAFIK 06 · WASIAT PEJUANG</text>
+  <text x="800" y="54" text-anchor="end" font-family="Amiri,serif" font-size="22" font-weight="700" fill="#fde047">إِيمَانٌ عَمِيقٌ · تَكْوِينٌ دَقِيقٌ · عَمَلٌ مُتَوَاصِلٌ</text>
+  <text x="40" y="88" font-family="Outfit,sans-serif" font-size="22" font-weight="800" fill="#ffffff">3 Rukun Wasilah, Jati Diri &amp; 27 Prinsip</text>
+  <text x="40" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="13" fill="#fce7f3">Wasiat penutup Imam Hasan al-Banna kepada barisan pejuang kebangkitan Islam</text>
+  <line x1="40" y1="128" x2="800" y2="128" stroke="url(#goldBar)" stroke-opacity="0.4" stroke-width="1.5"/>
+  <g transform="translate(40,146)">
+    <rect width="368" height="126" rx="14" fill="#180e16" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="126" rx="3" fill="#10b981"/>
+    <rect x="18" y="14" width="68" height="22" rx="11" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-opacity="0.5"/>
+    <text x="52" y="29" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#fef08a">RUKUN 1-3</text>
+    <text x="352" y="30" text-anchor="end" font-family="Amiri,serif" font-size="16" font-weight="700" fill="#6ee7b7">أَرْكَانُ الْوَسِيلَةِ</text>
+    <text x="18" y="57" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Iman, Takwin &amp; Amal Berterusan</text>
+    <text x="18" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#fbcfe8">Keyakinan mendalam, kaderisasi rapi tanpa gopoh dan kerj</text>
+    <text x="18" y="95" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#e2e8f0">a terus-menerus.</text>
+    <text x="18" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="600" fill="#fde047">Tiga Teras Haraki</text>
+  </g>
+  <g transform="translate(432,146)">
+    <rect width="368" height="126" rx="14" fill="#180e16" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="126" rx="3" fill="#f472b6"/>
+    <rect x="18" y="14" width="68" height="22" rx="11" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-opacity="0.5"/>
+    <text x="52" y="29" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#fef08a">JATI DIRI</text>
+    <text x="352" y="30" text-anchor="end" font-family="Amiri,serif" font-size="16" font-weight="700" fill="#6ee7b7">رُوحٌ جَدِيدٌ</text>
+    <text x="18" y="57" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Bukan Sekadar Persatuan</text>
+    <text x="18" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#fbcfe8">Suara pembangkit umat yang bergerak merentasi batas part</text>
+    <text x="18" y="95" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#e2e8f0">i dan pertubuhan.</text>
+    <text x="18" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="600" fill="#fde047">Roh Al-Quran Baru</text>
+  </g>
+  <g transform="translate(40,290)">
+    <rect width="368" height="126" rx="14" fill="#180e16" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="126" rx="3" fill="#10b981"/>
+    <rect x="18" y="14" width="68" height="22" rx="11" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-opacity="0.5"/>
+    <text x="52" y="29" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#fef08a">DISIPLIN</text>
+    <text x="352" y="30" text-anchor="end" font-family="Amiri,serif" font-size="16" font-weight="700" fill="#6ee7b7">الْأُخُوَّةُ وَالطَّاعَةُ</text>
+    <text x="18" y="57" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Utama Amal dari Debat Kosong</text>
+    <text x="18" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#fbcfe8">Memelihara ukhuwah, taat susah-senang dan fokus menghasi</text>
+    <text x="18" y="95" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#e2e8f0">lkan karya nyata.</text>
+    <text x="18" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="600" fill="#fde047">Kasih Sayang &amp; Taat</text>
+  </g>
+  <g transform="translate(432,290)">
+    <rect width="368" height="126" rx="14" fill="#180e16" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="126" rx="3" fill="#f472b6"/>
+    <rect x="18" y="14" width="68" height="22" rx="11" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-opacity="0.5"/>
+    <text x="52" y="29" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#fef08a">PRINSIP 27</text>
+    <text x="352" y="30" text-anchor="end" font-family="Amiri,serif" font-size="16" font-weight="700" fill="#6ee7b7">خُلَاصَةُ 27 مَبْدَأً</text>
+    <text x="18" y="57" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Rumusan Keseluruhan Risalah</text>
+    <text x="18" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#fbcfe8">Dua puluh tujuh kesimpulan padat dari bukit Safa hingga </text>
+    <text x="18" y="95" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#e2e8f0">janji kemenangan.</text>
+    <text x="18" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="600" fill="#fde047">Peta Pemikiran Utuh</text>
+  </g>
+  <rect x="40" y="430" width="760" height="42" rx="10" fill="rgba(255,255,255,0.04)" stroke="#fde047" stroke-opacity="0.35"/>
+  <text x="420" y="456" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="600" fill="#fef08a">Sumber: Bab 9 (Fasal 4), Bab 10, Bab 11 &amp; Bab 12 · Antara Semalam dan Hari Ini</text>
+</svg>

@@ -688,7 +688,7 @@ window.ASHI_QUIZ = [
     "q": "Apakah antara instrumen penaklukan budaya yang digunakan di negeri-negeri Islam seperti dihuraikan dalam Bab 8 dan Prinsip 15–16?",
     "opts": [
       "Menghapuskan sistem riba dan membina sekolah agama rakyat secara percuma",
-      "Menguasai ekonomi dengan jerangkap hutang dan monopoli bank asing, membina sekolah asing bagi menyemai rasa rendah diri, serta menyempitkan makna Islam kepada upacara ibadat sempit",
+      "Menguasai ekonomi dengan jerangkap hutang dan monopoli bank asing, membina sekolah asing bagi menyemai rasa rendah diri, serta menyempitkan makna Islam kepada upacara ibadah sempit",
       "Menggalakkan pemimpin tempatan memerdekakan bahasa Arab dalam kehakiman",
       "Melarang seluruh perdagangan dengan negara Barat"
     ],
@@ -775,7 +775,7 @@ window.ASHI_QUIZ = [
     "blanks": [
       {
         "opts": [
-          "tempat ibadat dan pertapaan",
+          "tempat ibadah dan pertapaan",
           "pusat perkilangan",
           "parlimen dunia"
         ],
@@ -811,7 +811,7 @@ window.ASHI_QUIZ = [
       },
       {
         "opts": [
-          "ibadat sempit",
+          "ibadah sempit",
           "ketenteraan",
           "perdagangan bebas"
         ],
@@ -1097,7 +1097,7 @@ window.ASHI_QUIZ = [
   {
     "groupId": "g6",
     "type": "single",
-    "topic": "Keteguhan Aqidah & Kebergantungan Kepada Allah (Bab 11)",
+    "topic": "Keteguhan Akidah & Kebergantungan Kepada Allah (Bab 11)",
     "q": "Menurut permulaan Bab 11, kepada siapakah seorang pejuang Islam sepatutnya berbangga serta menyerahkan rasa takut dan pergantungan hatinya?",
     "opts": [
       "Kepada kuasa penjajah atau kekayaan duniawi",

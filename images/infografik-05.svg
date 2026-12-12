@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="840" height="500" role="img" aria-label="Halangan Jalan Dakwah &amp; 4 Paksi Kemenangan">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b060a"/>
+      <stop offset="55%" stop-color="#140b12"/>
+      <stop offset="100%" stop-color="#06281e"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="500" rx="18" fill="url(#bgGrad)"/>
+  <rect x="10" y="10" width="820" height="480" rx="14" fill="none" stroke="url(#goldBar)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="40" y="30" width="210" height="26" rx="13" fill="rgba(16,185,129,0.16)" stroke="#6ee7b7" stroke-opacity="0.5"/>
+  <text x="145" y="47" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">INFOGRAFIK 05 · KETAHANAN HARAKI</text>
+  <text x="800" y="54" text-anchor="end" font-family="Amiri,serif" font-size="22" font-weight="700" fill="#fde047">الْعَقَبَاتُ وَعَوَامِلُ النَّجَاحِ</text>
+  <text x="40" y="88" font-family="Outfit,sans-serif" font-size="22" font-weight="800" fill="#ffffff">Halangan Jalan Dakwah &amp; 4 Paksi Kemenangan</text>
+  <text x="40" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="13" fill="#fce7f3">Mengapa dakwah menghadapi mehnah berat dan bagaimana pertolongan Allah terjamin</text>
+  <line x1="40" y1="128" x2="800" y2="128" stroke="url(#goldBar)" stroke-opacity="0.4" stroke-width="1.5"/>
+  <g transform="translate(40,146)">
+    <rect width="368" height="126" rx="14" fill="#180e16" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="126" rx="3" fill="#10b981"/>
+    <rect x="18" y="14" width="68" height="22" rx="11" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-opacity="0.5"/>
+    <text x="52" y="29" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#fef08a">HALANGAN</text>
+    <text x="352" y="30" text-anchor="end" font-family="Amiri,serif" font-size="16" font-weight="700" fill="#6ee7b7">الْعَقَبَاتُ فِي الطَّرِيقِ</text>
+    <text x="18" y="57" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Jemu Awam, Hasad &amp; Sekatan</text>
+    <text x="18" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#fbcfe8">Kejahilan umat, tentangan ulama rasmi, kemarahan penguas</text>
+    <text x="18" y="95" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#e2e8f0">a dan penjara.</text>
+    <text x="18" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="600" fill="#fde047">Ujian Dalaman &amp; Luaran</text>
+  </g>
+  <g transform="translate(432,146)">
+    <rect width="368" height="126" rx="14" fill="#180e16" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="126" rx="3" fill="#f472b6"/>
+    <rect x="18" y="14" width="68" height="22" rx="11" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-opacity="0.5"/>
+    <text x="52" y="29" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#fef08a">KEKUATAN 1</text>
+    <text x="352" y="30" text-anchor="end" font-family="Amiri,serif" font-size="16" font-weight="700" fill="#6ee7b7">صِبْغَةُ اللَّهِ</text>
+    <text x="18" y="57" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Ketinggian Fikrah al-Quran</text>
+    <text x="18" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#fbcfe8">Fikrah Islam bersumberkan Allah, mengatasi sistem buatan</text>
+    <text x="18" y="95" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#e2e8f0">akal manusia.</text>
+    <text x="18" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="600" fill="#fde047">Keunggulan Wahyu</text>
+  </g>
+  <g transform="translate(40,290)">
+    <rect width="368" height="126" rx="14" fill="#180e16" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="126" rx="3" fill="#10b981"/>
+    <rect x="18" y="14" width="68" height="22" rx="11" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-opacity="0.5"/>
+    <text x="52" y="29" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#fef08a">KEKUATAN 2</text>
+    <text x="352" y="30" text-anchor="end" font-family="Amiri,serif" font-size="16" font-weight="700" fill="#6ee7b7">حَاجَةُ الْعَالَمِ</text>
+    <text x="18" y="57" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Dunia Dahagakan Keadilan</text>
+    <text x="18" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#fbcfe8">Kegagalan materialisme menjadikan manusia memerlukan pen</text>
+    <text x="18" y="95" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#e2e8f0">yelamat rohani.</text>
+    <text x="18" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="600" fill="#fde047">Keperluan Sejagat</text>
+  </g>
+  <g transform="translate(432,290)">
+    <rect width="368" height="126" rx="14" fill="#180e16" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="126" rx="3" fill="#f472b6"/>
+    <rect x="18" y="14" width="68" height="22" rx="11" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-opacity="0.5"/>
+    <text x="52" y="29" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#fef08a">KEKUATAN 3-4</text>
+    <text x="352" y="30" text-anchor="end" font-family="Amiri,serif" font-size="16" font-weight="700" fill="#6ee7b7">إِخْلَاصٌ وَنَصْرٌ</text>
+    <text x="18" y="57" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Niat Murni &amp; Bantuan Allah</text>
+    <text x="18" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#fbcfe8">Tidak menuntut habuan duniawi; Allah sendiri pembela ora</text>
+    <text x="18" y="95" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" fill="#e2e8f0">ng beriman.</text>
+    <text x="18" y="114" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="600" fill="#fde047">Ikhlas &amp; Janji Ilahi</text>
+  </g>
+  <rect x="40" y="430" width="760" height="42" rx="10" fill="rgba(255,255,255,0.04)" stroke="#fde047" stroke-opacity="0.35"/>
+  <text x="420" y="456" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="600" fill="#fef08a">Sumber: Bab 9 (Fasal 6–8) · Halangan Jalan &amp; Faktor Kejayaan Dakwah</text>
+</svg>
