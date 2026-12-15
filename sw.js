@@ -3,11 +3,11 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v78-extras-tts5';
+const CACHE_NAME = 'antara-semalam-v78-extras-r2';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css?v=78_extras',
-  './js/app.js?v=78_extras',
+  './js/app.js?v=78_extras_r2',
   './data/antara_semalam_data.js?v=78_extras',
   './data/ashi_quiz.js?v=78_extras',
   './data/ashi_extras.js?v=78_extras',
@@ -77,6 +77,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.headers.has('range') || /\.mp3(\?|$)/i.test(e.request.url)) return;
   if (e.request.method !== 'GET') return;
+
+  const reqUrl = new URL(e.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
 
   // 1. Permintaan navigasi halaman: sentiasa muat laluan kanonik './' elak 308 redirect Cloudflare
   if (e.request.mode === 'navigate') {

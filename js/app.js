@@ -60,6 +60,7 @@
   };
   let currentArabicUtterance = null;
   const hikmahPlaylist = { active: false, list: [], index: 0, timer: null };
+  let ashiReaderPlaylistActive = false;
 
   const ASHI_QUIZ_KEY = 'ashi_quiz_state_v1';
   const quizState = {
@@ -1231,20 +1232,40 @@
         hdrTitle.textContent = fmtAshiAr('النَّصُّ العَرَبِيُّ الأَصْلِيُّ');
         const hdrListen = document.createElement('button');
         hdrListen.type = 'button';
+        hdrListen.id = 'btnPlayAllArSubtopicAshi';
         hdrListen.className = 'btn-listen-ar-para';
         hdrListen.textContent = '▶ Dengar Semua';
         hdrListen.title = 'Dengar keseluruhan teks Arab subtopik ini';
-        hdrListen.addEventListener('click', () => {
-          if (state.speakingScope && state.speakingScope.type === 'subtopic') {
-            stopArabicSpeech();
+        const arParaControls = [];
+        const playSubtopicAt = (pos) => {
+          if (!ashiReaderPlaylistActive || pos >= arParaControls.length) {
+            ashiReaderPlaylistActive = false;
             hdrListen.textContent = '▶ Dengar Semua';
+            arCol.querySelectorAll('.btn-listen-ar-para.speaking').forEach(b => b.classList.remove('speaking'));
             return;
           }
-          const fullAr = sub.arabic_paragraphs.join(' ');
-          hdrListen.textContent = '⏹ Henti';
-          speakArabicText(fullAr, { type: 'subtopic', id: sub.id }, () => {
-            hdrListen.textContent = '▶ Dengar Semua';
+          const cur = arParaControls[pos];
+          arCol.querySelectorAll('.btn-listen-ar-para.speaking').forEach(b => b.classList.remove('speaking'));
+          cur.btn.classList.add('speaking');
+          try { cur.btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+          speakArabicText(cur.raw, { type: 'subtopic', id: sub.id }, () => {
+            cur.btn.classList.remove('speaking');
+            if (!ashiReaderPlaylistActive) {
+              hdrListen.textContent = '▶ Dengar Semua';
+              return;
+            }
+            playSubtopicAt(pos + 1);
           });
+        };
+        hdrListen.addEventListener('click', () => {
+          if (ashiReaderPlaylistActive || (state.speakingScope && state.speakingScope.type === 'subtopic')) {
+            stopArabicSpeech();
+            return;
+          }
+          if (!arParaControls.length) return;
+          ashiReaderPlaylistActive = true;
+          hdrListen.textContent = '⏹ Henti';
+          playSubtopicAt(0);
         });
         hdr.appendChild(hdrTitle);
         hdr.appendChild(hdrListen);
@@ -1259,12 +1280,15 @@
           pBtn.className = 'btn-listen-ar-para';
           pBtn.textContent = '🔊';
           pBtn.title = 'Dengar perenggan Arab ini';
+          arParaControls.push({ raw: arRaw, btn: pBtn });
           pBtn.addEventListener('click', () => {
             if (state.speakingScope && state.speakingScope.type === 'ar_para' && state.speakingScope.id === `${sub.id}_${arIdx}`) {
               stopArabicSpeech();
               pBtn.classList.remove('speaking');
               return;
             }
+            ashiReaderPlaylistActive = false;
+            hdrListen.textContent = '▶ Dengar Semua';
             arCol.querySelectorAll('.btn-listen-ar-para.speaking').forEach(b => b.classList.remove('speaking'));
             pBtn.classList.add('speaking');
             speakArabicText(arRaw, { type: 'ar_para', id: `${sub.id}_${arIdx}` }, () => {
@@ -1560,71 +1584,162 @@
     }
   }
 
+  var R2_AUDIO_BASE = 'https://pub-b787df2470f24616a37ee7897414a45b.r2.dev/05-ashi';
+  var r2AudioKeys = new Set();
+  var ttsAudio = null;
+
+  function getTtsAudio() {
+    if (!ttsAudio) {
+      ttsAudio = new Audio();
+      ttsAudio.preload = 'auto';
+    }
+    return ttsAudio;
+  }
+
+  function audioHashKey(raw) {
+    const s = String(raw || '').replace(/\s+/g, ' ').trim();
+    let h1 = 0x811c9dc5;
+    let h2 = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+    }
+    return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  }
+
+  async function loadR2AudioManifest() {
+    try {
+      const resp = await fetch(`${R2_AUDIO_BASE}/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const payload = await resp.json();
+      if (payload && Array.isArray(payload.keys)) {
+        r2AudioKeys = new Set(payload.keys);
+        renderHikmahVoiceBar();
+      }
+    } catch (_) {}
+  }
+
+  function stopR2Audio() {
+    if (!ttsAudio) return;
+    ttsAudio.onended = null;
+    ttsAudio.onerror = null;
+    try {
+      ttsAudio.pause();
+      if (ttsAudio.getAttribute('src')) {
+        ttsAudio.removeAttribute('src');
+        ttsAudio.load();
+      }
+    } catch (_) {}
+  }
+
   function stopArabicSpeech() {
     clearHikmahPlaylistTimer();
     hikmahPlaylist.active = false;
+    ashiReaderPlaylistActive = false;
     state.ttsSessionId++;
     state.speakingScope = null;
     currentArabicUtterance = null;
+    stopR2Audio();
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
     }
+    const subBtn = document.getElementById('btnPlayAllArSubtopicAshi');
+    if (subBtn) subBtn.textContent = '▶ Dengar Semua';
+    document.querySelectorAll('.btn-listen-ar-para.speaking').forEach(b => b.classList.remove('speaking'));
     syncHikmahAudioUI();
   }
 
   function speakArabicText(arText, scope, onDone = null) {
-    if (!('speechSynthesis' in window)) {
+    const key = audioHashKey(arText);
+    const hasR2 = Boolean(key && r2AudioKeys.has(key));
+    if (!hasR2 && !('speechSynthesis' in window)) {
       showToast('Pelayar ini tidak menyokong bacaan suara Arab.');
       return;
     }
     const voice = pickArabicVoice();
-    const synth = window.speechSynthesis;
-    const wasBusy = synth.speaking || synth.pending;
+    const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+    const wasBusy = synth ? (synth.speaking || synth.pending) : false;
     clearHikmahPlaylistTimer();
     state.ttsSessionId++;
-    try { synth.cancel(); } catch (_) {}
-    try { if (synth.paused) synth.resume(); } catch (_) {}
-
-    const isOnlineNeural = !!(voice && /online|natural/i.test(voice.name || ''));
-    const chunks = splitSpeechChunks(arText, isOnlineNeural);
-    if (!chunks.length) {
-      state.speakingScope = null;
-      syncHikmahAudioUI();
-      return;
+    stopR2Audio();
+    if (synth) {
+      try { synth.cancel(); } catch (_) {}
+      try { if (synth.paused) synth.resume(); } catch (_) {}
     }
-    const myId = state.ttsSessionId;
-    state.speakingScope = scope;
-    syncHikmahAudioUI();
 
-    let ci = 0;
-    const next = () => {
-      if (myId !== state.ttsSessionId || ci >= chunks.length) {
-        currentArabicUtterance = null;
+    const myId = state.ttsSessionId;
+    const startSynth = () => {
+      if (!synth) { stopArabicSpeech(); return; }
+      const isOnlineNeural = !!(voice && /online|natural/i.test(voice.name || ''));
+      const chunks = splitSpeechChunks(arText, isOnlineNeural);
+      if (!chunks.length) {
+        state.speakingScope = null;
+        syncHikmahAudioUI();
+        return;
+      }
+      state.speakingScope = scope;
+      syncHikmahAudioUI();
+
+      let ci = 0;
+      const next = () => {
+        if (myId !== state.ttsSessionId || ci >= chunks.length) {
+          currentArabicUtterance = null;
+          if (myId === state.ttsSessionId) {
+            state.speakingScope = null;
+            syncHikmahAudioUI();
+            if (typeof onDone === 'function') onDone();
+          }
+          return;
+        }
+        const chunkText = chunks[ci++];
+        const u = new SpeechSynthesisUtterance(chunkText);
+        currentArabicUtterance = u;
+        if (voice) u.voice = voice;
+        u.lang = (voice && voice.lang) ? voice.lang : 'ar-SA';
+        u.rate = isBasmalahText(chunkText) ? Math.min(state.ttsRate, 0.88) : state.ttsRate;
+        u.onend = next;
+        u.onerror = e => {
+          if (currentArabicUtterance === u) currentArabicUtterance = null;
+          if (myId !== state.ttsSessionId) return;
+          if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+          stopArabicSpeech();
+          showToast('Suara Arab gagal dimainkan. Guna Chrome, Firefox atau Edge (elak Samsung/Mi Browser) & aktifkan pek Arabic di Tetapan TTS telefon.');
+        };
+        try { if (synth.paused) synth.resume(); } catch (_) {}
+        synth.speak(u);
+      };
+      if (wasBusy) { setTimeout(next, 60); } else { next(); }
+    };
+
+    if (hasR2) {
+      state.speakingScope = scope;
+      syncHikmahAudioUI();
+      const audio = getTtsAudio();
+      audio.src = `${R2_AUDIO_BASE}/${key}.mp3`;
+      audio.playbackRate = state.ttsRate || 0.95;
+      audio.onended = () => {
         if (myId === state.ttsSessionId) {
           state.speakingScope = null;
           syncHikmahAudioUI();
           if (typeof onDone === 'function') onDone();
         }
-        return;
-      }
-      const chunkText = chunks[ci++];
-      const u = new SpeechSynthesisUtterance(chunkText);
-      currentArabicUtterance = u;
-      if (voice) u.voice = voice;
-      u.lang = (voice && voice.lang) ? voice.lang : 'ar-SA';
-      u.rate = isBasmalahText(chunkText) ? Math.min(state.ttsRate, 0.88) : state.ttsRate;
-      u.onend = next;
-      u.onerror = e => {
-        if (currentArabicUtterance === u) currentArabicUtterance = null;
-        if (myId !== state.ttsSessionId) return;
-        if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
-        stopArabicSpeech();
-        showToast('Suara Arab gagal dimainkan. Guna Chrome, Firefox atau Edge (elak Samsung/Mi Browser) & aktifkan pek Arabic di Tetapan TTS telefon.');
       };
-      try { if (synth.paused) synth.resume(); } catch (_) {}
-      synth.speak(u);
-    };
-    if (wasBusy) { setTimeout(next, 60); } else { next(); }
+      audio.onerror = () => {
+        if (myId !== state.ttsSessionId) return;
+        if (synth && getArabicVoices().length) {
+          startSynth();
+          return;
+        }
+        stopArabicSpeech();
+        showToast('Gagal memuat audio Arab dari R2 — semak sambungan internet.');
+      };
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => { if (audio.onerror) audio.onerror(); });
+      return;
+    }
+
+    startSynth();
   }
 
   function getPlayableHikmahItems() {
@@ -1666,7 +1781,8 @@
   function renderHikmahVoiceBar(barEl) {
     const bar = barEl || document.getElementById('hikmahVoiceBar');
     if (!bar) return;
-    if (!('speechSynthesis' in window)) {
+    const hasR2 = r2AudioKeys.size > 0;
+    if (!('speechSynthesis' in window) && !hasR2) {
       bar.style.display = 'none';
       return;
     }
@@ -1677,13 +1793,15 @@
     const rateOpts = [0.85, 0.95, 1.1].map(r =>
       `<option value="${r}" ${state.ttsRate === r ? 'selected' : ''}>${r === 0.85 ? 'Perlahan' : r === 0.95 ? 'Biasa' : 'Pantas'} (${r}x)</option>`
     ).join('');
-    const voiceHtml = voices.length
+    const voiceHtml = (voices.length || hasR2)
       ? `<span>🎙️ <strong>Suara Arab:</strong></span>
-         <select id="selAshiArVoice" aria-label="Pilih suara Arab">${voices.map(v => {
-           const lbl = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
-           const sel = chosen && v.name === chosen.name ? 'selected' : '';
-           return `<option value="${v.name.replace(/"/g, '&quot;')}" ${sel}>${lbl} (${v.lang})</option>`;
-         }).join('')}</select>
+         <select id="selAshiArVoice" aria-label="Pilih suara Arab">${voices.length
+           ? voices.map(v => {
+               const lbl = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
+               const sel = chosen && v.name === chosen.name ? 'selected' : '';
+               return `<option value="${v.name.replace(/"/g, '&quot;')}" ${sel}>${lbl} (${v.lang})</option>`;
+             }).join('')
+           : `<option value="">Audio Awan R2 (Hamed ar-SA · ${r2AudioKeys.size} segmen)</option>`}</select>
          <select id="selAshiArRate" aria-label="Kelajuan bacaan">${rateOpts}</select>`
       : '<span>ℹ️ Tip: Guna pelayar Chrome, Firefox atau Edge (elak Samsung/Mi Browser) &amp; aktifkan pek Arab di Tetapan TTS telefon.</span>';
 
@@ -1704,6 +1822,7 @@
     document.getElementById('selAshiArRate')?.addEventListener('change', e => {
       state.ttsRate = Number(e.target.value) || 0.95;
       localStorage.setItem('ashi_tts_rate', String(state.ttsRate));
+      if (ttsAudio) ttsAudio.playbackRate = state.ttsRate;
     });
     document.getElementById('btnPlayAllHikmah')?.addEventListener('click', () => {
       if (hikmahPlaylist.active || (state.speakingScope && state.speakingScope.type === 'card')) {
@@ -1897,6 +2016,7 @@
       if (state.mode === 'layer3') renderHikmahVoiceBar();
     });
   }
+  loadR2AudioManifest();
 
   // ==========================================================================
   // ENJIN KUIZ INTERAKTIF 5 JENIS (SEIMBANG + SKEMA JAWAPAN TERKUNCI)
