@@ -1784,14 +1784,34 @@ mark.search-match {
 /* Light Theme Overrides */
 [data-theme="light"] #modalPeradabanSpotlight,
 [data-theme="light"] .peradaban-modal-overlay {
-  background: rgba(15, 23, 42, 0.6) !important;
+  background: rgba(15, 23, 42, 0.58) !important;
+  --gold-light: #7c2d12;
+  --text-gold: #7c2d12;
 }
 
 [data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-box,
 [data-theme="light"] .peradaban-modal-box {
   background: #ffffff !important;
-  border-color: rgba(2, 132, 199, 0.4) !important;
+  border-color: rgba(2, 132, 199, 0.45) !important;
   color: #0f172a !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-badge {
+  background: #e0f2fe !important;
+  color: #075985 !important;
+  border-color: rgba(2, 132, 199, 0.45) !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .tarbiah-modal-close {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .tarbiah-modal-close:hover {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  color: #991b1b !important;
 }
 
 [data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-title {
@@ -1799,31 +1819,78 @@ mark.search-match {
 }
 
 [data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-subtitle {
-  color: #475569 !important;
-  border-bottom-color: rgba(2, 132, 199, 0.2) !important;
+  color: #334155 !important;
+  border-bottom-color: rgba(2, 132, 199, 0.25) !important;
 }
 
 [data-theme="light"] #modalPeradabanSpotlight .peradaban-download-panel {
   background: #f8fafc !important;
-  border-color: rgba(2, 132, 199, 0.25) !important;
+  border-color: rgba(2, 132, 199, 0.3) !important;
 }
 
 [data-theme="light"] #modalPeradabanSpotlight .download-panel-title {
-  color: #a16207 !important;
+  color: #7c2d12 !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn.pdf-btn {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+  border-color: rgba(225, 29, 72, 0.45) !important;
+  color: #881337 !important;
+  box-shadow: 0 2px 6px rgba(136, 19, 55, 0.08) !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn.pdf-btn:hover {
+  background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%) !important;
+  border-color: #e11d48 !important;
+  color: #4c0519 !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn.docx-btn {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+  border-color: rgba(37, 99, 235, 0.45) !important;
+  color: #1e3a8a !important;
+  box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08) !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn.docx-btn:hover {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%) !important;
+  border-color: #2563eb !important;
+  color: #172554 !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn .doc-sub-text {
+  opacity: 0.92 !important;
 }
 
 [data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight {
   background: #f0fdf4 !important;
-  border-color: rgba(5, 150, 105, 0.3) !important;
+  border-color: rgba(5, 150, 105, 0.35) !important;
+  color: #0f172a !important;
 }
 
-[data-theme="light"] #modalPeradabanSpotlight .peradaban-desc-text {
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-body h4,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight h4 {
+  color: #7c2d12 !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-header span[style] {
+  color: #0369a1 !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-desc-text,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight ul,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight li {
   color: #1e293b !important;
+}
+
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-body strong {
+  color: #0f172a !important;
 }
 
 [data-theme="light"] #modalPeradabanSpotlight .peradaban-pillar-card {
   background: #f8fafc !important;
-  border-color: rgba(2, 132, 199, 0.2) !important;
+  border-color: rgba(2, 132, 199, 0.25) !important;
 }
 
 [data-theme="light"] #modalPeradabanSpotlight .peradaban-pillar-card:hover {
@@ -1835,9 +1902,13 @@ mark.search-match {
   color: #0369a1 !important;
 }
 
+[data-theme="light"] #modalPeradabanSpotlight .tarbiah-pillar-tag {
+  color: #9f1239 !important;
+}
+
 [data-theme="light"] #modalPeradabanSpotlight .tarbiah-modal-footer {
   background: #f8fafc !important;
-  border-top-color: rgba(2, 132, 199, 0.2) !important;
+  border-top-color: rgba(2, 132, 199, 0.25) !important;
 }
 
 

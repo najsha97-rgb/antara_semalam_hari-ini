@@ -3,10 +3,10 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v78-extras-r2';
+const CACHE_NAME = 'antara-semalam-v79-pbi-light';
 const ASSETS_TO_CACHE = [
   './',
-  './css/style.css?v=78_extras',
+  './css/style.css?v=79_pbi_light',
   './js/app.js?v=78_extras_r2',
   './data/antara_semalam_data.js?v=78_extras',
   './data/ashi_quiz.js?v=78_extras',
