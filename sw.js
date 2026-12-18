@@ -3,7 +3,7 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v79-pbi-light';
+const CACHE_NAME = 'antara-semalam-v79-pbi-light-pbi-buku';
 const ASSETS_TO_CACHE = [
   './',
   './css/style.css?v=79_pbi_light',
@@ -25,6 +25,7 @@ const ASSETS_TO_CACHE = [
   './icon-192.png',
   './icon-512.png',
   './js/baqarah-player.js?v=1',
+  './Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf',
 ];
 
 async function toCleanResponse(response) {

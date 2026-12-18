@@ -371,7 +371,7 @@ window.ASHI_EXTRAS = {
       "nameAr": "الإِمَامُ الشَّهِيدُ حَسَنٌ البَنَّا",
       "era": "moden",
       "dates": "1906 – 1949 M",
-      "field": "Pengasas & Pengarang Kitab",
+      "field": "Pengasas & Pengarang Buku",
       "citations": "10+ Fasal Utama",
       "mainWorks": "*Bayna al-Ams wa al-Yawm*, *Majmū‘at al-Rasā’il*, *Mudhakkirāt al-Da‘wah wa al-Dā‘iyah*",
       "bio": "Mujaddid dakwah moden abad ke-20 yang menggariskan pelan kebangkitan umat pasca-kejatuhan Khilafah 1924 menerusi tiga rukun haraki.",

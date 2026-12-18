@@ -2745,7 +2745,7 @@
     const EXTRAS = window.ASHI_EXTRAS || {};
     if (layerMode === 'layer5') {
       heroChBadge.textContent = '🗺️ MODUL & PETA PERADABAN';
-      heroMainTitle.textContent = '12 Modul & 6 Peta Infografik Kitab';
+      heroMainTitle.textContent = '12 Modul & 6 Peta Infografik Buku';
       heroArabicTitle.className = 'hero-arabic-title';
       heroArabicTitle.textContent = fmtAshiAr('خَرَائِطُ الرِّسَالَةِ وَالْمَحَاوِرُ');
       renderModulView(extrasSection, EXTRAS);
