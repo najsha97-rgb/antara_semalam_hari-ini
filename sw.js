@@ -3,8 +3,9 @@
  * Offline-First dengan Perlindungan Penuh Anti-Redirect Cloudflare
  */
 
-const CACHE_NAME = 'antara-semalam-v79-pbi-light-pbi-buku';
+const CACHE_NAME = 'antara-semalam-v79-pbi-light-pbi-buku-infaq';
 const ASSETS_TO_CACHE = [
+  './images/qr-infaq-duitnow.jpg',
   './',
   './css/style.css?v=79_pbi_light',
   './js/app.js?v=78_extras_r2',
